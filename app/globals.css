@@ -57,7 +57,15 @@ details { border-top: 1px solid var(--line); padding-top: 12px; }
 summary { cursor: pointer; }
 @media (max-width: 900px) { .pdp, .editorial { grid-template-columns: 1fr; } .pdp__info { position: static; } }
 
-/* Page de connexion (maquette Figma). Police Akkurat Pro si disponible, sinon repli. */
+@font-face {
+  font-family: "Akkurat Pro";
+  src: url("/fonts/AkkuratPro-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Page de connexion (maquette Figma). Police : Akkurat Pro Bold (public/fonts). */
 .login { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #000; color: #fff;
   font-family: "Akkurat Pro", "Akkurat", "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 16px; }
 .login__form { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
