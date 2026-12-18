@@ -65,6 +65,9 @@ summary { cursor: pointer; }
   font-display: swap;
 }
 
+/* Fond noir du body sur la page de connexion (évite le blanc au rebond du scroll mobile). */
+body:has(.login) { background: #000000; }
+
 /* Page de connexion (maquette Figma, variante sans champ). Police : Akkurat Pro Bold (public/fonts). */
 .login { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000; color: #fff;
   font-family: "Akkurat Pro", "Akkurat", "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: 12px; line-height: 16px; }
