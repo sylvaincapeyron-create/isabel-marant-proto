@@ -73,6 +73,11 @@ summary { cursor: pointer; }
 .login__copy p { margin: 0; }
 .login__hint { opacity: .5; }
 .login__error { color: #ff5a4f; }
+.login__hint--touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .login__hint--desktop { display: none; }
+  .login__hint--touch { display: inline; }
+}
 /* Champ réel invisible, étendu à toute la page pour capter le focus. */
 .login__input { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; font-size: 16px; caret-color: transparent; color: transparent; background: transparent; cursor: default; }
 .login__input:focus, .login__input:focus-visible { outline: none; }

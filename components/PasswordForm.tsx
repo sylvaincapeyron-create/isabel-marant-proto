@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from "react";
 export function PasswordForm({ next, error }: { next: string; error: boolean }) {
   const [value, setValue] = useState("");
   const [valid, setValid] = useState(false);
+  const [focused, setFocused] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -44,7 +45,17 @@ export function PasswordForm({ next, error }: { next: string; error: boolean }) 
         {error && value.length === 0 ? (
           <p className="login__error">WRONG PASSWORD, PLEASE TRY AGAIN</p>
         ) : (
-          <p className="login__hint">PLEASE TYPE PASSWORD TO CONTINUE</p>
+          <p className="login__hint">
+            {/* Mobile : le navigateur n'ouvre le clavier qu'après un tap, on l'indique tant que le champ n'a pas le focus. */}
+            {focused ? (
+              "PLEASE TYPE PASSWORD TO CONTINUE"
+            ) : (
+              <>
+                <span className="login__hint--desktop">PLEASE TYPE PASSWORD TO CONTINUE</span>
+                <span className="login__hint--touch">TAP TO TYPE PASSWORD</span>
+              </>
+            )}
+          </p>
         )}
       </div>
       <input type="hidden" name="next" value={next} />
@@ -59,6 +70,8 @@ export function PasswordForm({ next, error }: { next: string; error: boolean }) 
         required
         value={value}
         onChange={(e) => setValue(e.target.value)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
       />
       <div className={value.length ? "login__dots" : "login__dots login__dots--empty"} aria-hidden>
         {value.length ? Array.from(value, (_, i) => <span key={i} className="login__dot" />) : <span className="login__dot" />}
