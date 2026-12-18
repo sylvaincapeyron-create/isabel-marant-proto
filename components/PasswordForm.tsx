@@ -73,8 +73,17 @@ export function PasswordForm({ next, error }: { next: string; error: boolean }) 
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
       />
-      <div className={value.length ? "login__dots" : "login__dots login__dots--empty"} aria-hidden>
-        {value.length ? Array.from(value, (_, i) => <span key={i} className="login__dot" />) : <span className="login__dot" />}
+      <div
+        className={["login__dots", !value.length && "login__dots--empty", valid && "login__dots--valid"].filter(Boolean).join(" ")}
+        aria-hidden
+      >
+        {value.length ? (
+          Array.from(value, (_, i) => (
+            <span key={i} className="login__dot" style={{ "--i": i } as React.CSSProperties} />
+          ))
+        ) : (
+          <span className="login__dot" />
+        )}
       </div>
       <button
         type="submit"
