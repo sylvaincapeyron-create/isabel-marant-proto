@@ -23,5 +23,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Tout est protégé sauf la page de connexion, ses routes API et les fichiers techniques.
-  matcher: ["/((?!login|api/login|api/check|_next/static|_next/image|favicon.ico|robots.txt|logo-rectorecto.svg|fonts/).*)"],
+  matcher: ["/((?!login|api/login|api/check|_next/static|_next/image|favicon.ico|robots.txt|logo-rectorecto.svg|logo-rectorecto-mobile.svg|fonts/).*)"],
 };

@@ -13,8 +13,11 @@ export default async function LoginPage({
     <main className="login">
       <PasswordForm next={safeNext(next)} error={Boolean(erreur)} />
       <div className="login__logo">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logo-rectorecto.svg" alt="RectoRecto" />
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/logo-rectorecto-mobile.svg" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-rectorecto.svg" alt="RectoRecto" />
+        </picture>
       </div>
     </main>
   );

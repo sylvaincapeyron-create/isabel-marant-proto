@@ -92,4 +92,9 @@ summary { cursor: pointer; }
 .login__go:hover { background: rgba(255,255,255,.2); }
 .login__go:focus-visible { outline: 1px solid rgba(255,255,255,.4); outline-offset: 2px; }
 .login__logo { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px; pointer-events: none; }
-.login__logo img { display: block; width: 100%; height: auto; aspect-ratio: 1872 / 260.975; }
+.login__logo img { display: block; width: 100%; height: auto; }
+/* Mobile : logo sur deux lignes, groupe texte calé à 25 % de la hauteur de l'écran. */
+@media (max-width: 767px) {
+  .login { justify-content: flex-start; }
+  .login__form { margin-top: calc(25vh - 16px); margin-top: calc(25dvh - 16px); }
+}
