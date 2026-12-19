@@ -18,12 +18,6 @@ type RawGroup = [title: string | null, labels: string[]];
 type RawSection = [label: string, groups: RawGroup[]];
 
 const raw: RawSection[] = [
-  ["Femme", ["Manteaux & Vestes", "Robes", "Maille", "Sweatshirts", "T-shirts", "Hauts & chemises", "Pantalons & shorts", "Jupes", "Denim", "Tout"]],
-    ["Chaussures", ["Bottes & bottines", "Baskets", "Autres styles de chaussures", "Tout"]],
-    [null, ["Sacs", "Accessoires", "Bijoux"]],
-    ["Homme", ["Manteaux & Vestes", "Maille", "Sweatshirts", "T-shirts", "Chemises", "Pantalons & shorts", "Denim", "Accessoires", "Tout"]],
-    [null, ["All Woman", "All Man"]],
-  ]],
   ["Femme", [
     [null, ["Nouveautés", "Cadeaux pour elle", "Tenues de soirée", "Essentiels de l'hiver"]],
     ["Prêt-à-porter", ["Manteaux", "Vestes", "Robes", "Maille", "Sweatshirts", "Denim", "Pantalons & Shorts", "Jupes", "Tops & Chemises", "T-shirts", "Ensembles", "Tout"]],
