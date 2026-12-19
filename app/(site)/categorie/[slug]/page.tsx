@@ -1,31 +1,43 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/ProductCard";
-import { categories, getCategory, getProductsByCategory } from "@/lib/products";
+import { navEntries, navigation } from "@/lib/navigation";
+import { getProductsByCategory } from "@/lib/products";
 
 export function generateStaticParams() {
-  return [{ slug: "tout" }, ...categories.map((c) => ({ slug: c.slug }))];
+  return [{ slug: "tout" }, ...navEntries.map((e) => ({ slug: e.slug }))];
 }
 
-// PLP : en-tête, filtres (non fonctionnels pour l'instant), grille produits.
+/** Liens du même groupe de navigation que la catégorie courante (pour les filtres rapides). */
+function siblingsOf(slug: string) {
+  for (const s of navigation) for (const g of s.groups) if (g.links.some((l) => l.slug === slug)) return g.links;
+  return [];
+}
+
+// PLP : fil d'Ariane, titre, catégories voisines, filtres (non fonctionnels pour l'instant), grille produits.
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const category = slug === "tout" ? { slug, name: "Tout voir" } : getCategory(slug);
-  if (!category) notFound();
+  const entry = navEntries.find((e) => e.slug === slug);
+  if (slug !== "tout" && !entry) notFound();
+  const title = entry?.title ?? "Tout voir";
+  const trail = entry?.trail ?? ["Tout voir"];
   const items = getProductsByCategory(slug);
+  const siblings = siblingsOf(slug);
 
   return (
     <>
       <div className="plp__head">
-        <nav className="breadcrumb"><Link href="/">Accueil</Link> / {category.name}</nav>
-        <h1>{category.name}</h1>
+        <nav className="breadcrumb">
+          <Link href="/">Accueil</Link>
+          {trail.map((t, i) => <span key={i}> / {t}</span>)}
+        </nav>
+        <h1>{title}</h1>
         <p>{items.length} produits</p>
       </div>
       <div className="plp__toolbar">
         <div className="chips">
-          <Link href="/categorie/tout" className={slug === "tout" ? "chip chip--on" : "chip"}>Tout</Link>
-          {categories.map((c) => (
-            <Link key={c.slug} href={`/categorie/${c.slug}`} className={slug === c.slug ? "chip chip--on" : "chip"}>{c.name}</Link>
+          {siblings.map((l) => (
+            <Link key={l.slug} href={`/categorie/${l.slug}`} className={slug === l.slug ? "chip chip--on" : "chip"}>{l.label}</Link>
           ))}
         </div>
         <div className="plp__sort">
