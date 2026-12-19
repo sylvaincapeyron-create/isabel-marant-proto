@@ -46,11 +46,6 @@ const raw: RawSection[] = [
     ["Campagnes", ["Hiver 2026"]],
     ["Icônes de maison", ["Baskets Bekett", "Famille Oskan"]],
   ]],
-  ["Vintage", [
-    [null, ["Nouveautés", "Sélection Cadeaux", "Sélection Hivernale", "Tenues de soirée", "Notre engagement"]],
-    ["Prêt-à-porter Femme", ["Vestes & Manteaux", "Robes", "Pantalons", "Mailles", "Hauts & Tee-shirts", "Sweatshirts", "Jupes", "Tout"]],
-    [null, ["Chaussures", "Sacs"]],
-  ]],
 ];
 
 export const navigation: NavSection[] = raw.map(([label, groups]) => ({
