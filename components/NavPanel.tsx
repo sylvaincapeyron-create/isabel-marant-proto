@@ -5,14 +5,18 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navigation } from "@/lib/navigation";
 
-/** Bouton MENU + panneau de navigation à gauche (sections dépliables). */
+/** Bouton MENU + panneau de navigation à gauche ; le 2e niveau s'ouvre dans un panneau supplémentaire. */
 export function NavPanel() {
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<string | null>(null);
   const pathname = usePathname();
+  const current = navigation.find((s) => s.slug === section);
 
   // Ferme le panneau à chaque changement de page.
   useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) setSection(null);
+  }, [open]);
 
   // Échap pour fermer, scroll de la page bloqué quand le panneau est ouvert.
   useEffect(() => {
@@ -38,40 +42,52 @@ export function NavPanel() {
         </div>
         <nav>
           <ul className="nav-panel__sections">
-            {navigation.map((s) => {
-              const expanded = section === s.slug;
-              return (
-                <li key={s.slug}>
-                  <button
-                    type="button"
-                    className="nav-panel__section"
-                    aria-expanded={expanded}
-                    onClick={() => setSection(expanded ? null : s.slug)}
-                  >
-                    <span>{s.label}</span>
-                    <span aria-hidden>{expanded ? "−" : "+"}</span>
-                  </button>
-                  {expanded && (
-                    <div className="nav-panel__groups">
-                      {s.groups.map((g, gi) => (
-                        <div key={gi} className="nav-panel__group">
-                          {g.title && <p className="nav-panel__group-title">{g.title}</p>}
-                          <ul>
-                            {g.links.map((l) => (
-                              <li key={l.slug}>
-                                <Link href={`/categorie/${l.slug}`}>{l.label}</Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </li>
-              );
-            })}
+            {navigation.map((s) => (
+              <li key={s.slug}>
+                <button
+                  type="button"
+                  className={section === s.slug ? "nav-panel__section nav-panel__section--on" : "nav-panel__section"}
+                  aria-expanded={section === s.slug}
+                  aria-controls="nav-subpanel"
+                  onClick={() => setSection(section === s.slug ? null : s.slug)}
+                >
+                  <span>{s.label}</span>
+                  <span aria-hidden>→</span>
+                </button>
+              </li>
+            ))}
           </ul>
         </nav>
+      </aside>
+      {/* Deuxième niveau : panneau supplémentaire à droite du premier (par-dessus sur mobile). */}
+      <aside
+        id="nav-subpanel"
+        className={open && current ? "nav-subpanel nav-subpanel--open" : "nav-subpanel"}
+        aria-hidden={!(open && current)}
+        inert={!(open && current)}
+      >
+        {current && (
+          <>
+            <div className="nav-panel__head">
+              <button type="button" className="nav-panel__close" onClick={() => setSection(null)}>← Retour</button>
+            </div>
+            <p className="nav-subpanel__title">{current.label}</p>
+            <div className="nav-panel__groups">
+              {current.groups.map((g, gi) => (
+                <div key={gi} className="nav-panel__group">
+                  {g.title && <p className="nav-panel__group-title">{g.title}</p>}
+                  <ul>
+                    {g.links.map((l) => (
+                      <li key={l.slug}>
+                        <Link href={`/categorie/${l.slug}`}>{l.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
       </aside>
     </>
   );
