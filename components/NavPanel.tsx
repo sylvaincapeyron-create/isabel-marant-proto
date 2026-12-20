@@ -32,8 +32,12 @@ export function NavPanel() {
 
   return (
     <>
-      <button type="button" className="menu-button" aria-expanded={open} aria-controls="nav-panel" onClick={() => setOpen(true)}>
-        Menu
+      <button type="button" className="menu-button" aria-expanded={open} aria-controls="nav-panel" onClick={() => setOpen(true)} aria-label="Ouvrir le menu">
+        <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden focusable="false">
+          <rect y="0" width="20" height="1.5" fill="currentColor" />
+          <rect y="6.25" width="20" height="1.5" fill="currentColor" />
+          <rect y="12.5" width="20" height="1.5" fill="currentColor" />
+        </svg>
       </button>
       <div className={open ? "nav-overlay nav-overlay--open" : "nav-overlay"} onClick={() => setOpen(false)} aria-hidden />
       <aside id="nav-panel" className={open ? "nav-panel nav-panel--open" : "nav-panel"} aria-hidden={!open} inert={!open}>
