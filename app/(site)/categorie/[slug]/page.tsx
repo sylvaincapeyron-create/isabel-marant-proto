@@ -45,9 +45,13 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           <span>Trier</span>
         </div>
       </div>
-      <div className="grid grid--4">
-        {items.map((p) => <ProductCard key={p.slug} product={p} />)}
-      </div>
+      {items.length ? (
+        <div className="grid grid--4">
+          {items.map((p) => <ProductCard key={p.slug} product={p} />)}
+        </div>
+      ) : (
+        <p className="plp__empty">Page éditoriale : pas de produits dans cette rubrique pour le moment.</p>
+      )}
     </>
   );
 }

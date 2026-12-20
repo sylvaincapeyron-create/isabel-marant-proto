@@ -4,8 +4,9 @@ import { Placeholder } from "@/components/Placeholder";
 import { ProductCard } from "@/components/ProductCard";
 import { formatPrice, getCategory, getProduct, getProductsByCategory, products } from "@/lib/products";
 
+// Plus de 1 000 fiches : générées à la demande puis mises en cache, plutôt qu'au build.
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  return products.slice(0, 50).map((p) => ({ slug: p.slug }));
 }
 
 // PDP : galerie, infos, sélecteurs couleur / taille, ajout panier, détails, produits liés.
@@ -13,7 +14,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) notFound();
-  const category = getCategory(product.category)!;
+  const category = getCategory(product.category) ?? { slug: "tout", name: "Tout voir" };
   const related = getProductsByCategory(product.category).filter((p) => p.slug !== slug).slice(0, 4);
 
   return (

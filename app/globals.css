@@ -75,6 +75,7 @@ h2 { font-size: 18px; }
 .plp__head { padding-bottom: 16px; }
 .plp__head p { color: var(--muted); margin: 0; }
 .plp__toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0 24px; border-top: 1px solid var(--line); }
+.plp__empty { color: var(--muted); padding: 48px 0; }
 .plp__sort { display: flex; gap: 16px; color: var(--muted); }
 
 .pdp { display: grid; grid-template-columns: 3fr 2fr; gap: 32px; }
