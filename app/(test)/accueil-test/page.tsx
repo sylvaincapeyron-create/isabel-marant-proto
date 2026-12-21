@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DockedLogo } from "@/components/DockedLogo";
+import { DockedLogoScroll } from "@/components/DockedLogo";
 import { NavPanel } from "@/components/NavPanel";
 import "./accueil-test.css";
 
@@ -33,6 +33,9 @@ export default function HomeTestPage() {
           <section key={i} className="hpt-section">
             <div className="hpt-hero">
               <Image src={h.src} alt="" fill unoptimized priority={i === 0} style={{ objectFit: "cover", objectPosition: h.position }} />
+              {/* Logo fixe, découpé par le hero (clip-path) : visible seulement par-dessus les visuels. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/hp-test/logo-isabel-marant-noir.svg" alt={i === 0 ? "Isabel Marant" : ""} className="hpt-logo" />
             </div>
             <div className="hpt-title">
               <p className="hpt-title__name">{h.title}</p>
@@ -42,7 +45,7 @@ export default function HomeTestPage() {
         ))}
       </main>
 
-      <DockedLogo src="/hp-test/logo-isabel-marant.svg" alt="Isabel Marant" />
+      <DockedLogoScroll />
     </div>
   );
 }

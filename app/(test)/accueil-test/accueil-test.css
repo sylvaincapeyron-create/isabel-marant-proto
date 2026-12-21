@@ -10,14 +10,15 @@
 .hpt-head__right { display: flex; gap: 12px; }
 
 .hpt-section { display: flex; flex-direction: column; gap: 16px; padding-bottom: 240px; }
-.hpt-hero { position: relative; width: 100%; height: 100vh; height: 100dvh; background: #eee; overflow: hidden; }
+.hpt-hero { position: relative; width: 100%; height: 100vh; height: 100dvh; background: #eee; overflow: hidden; clip-path: inset(0); /* masque pour le logo fixe */ }
 .hpt-title { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 0 16px; width: 360px; max-width: 100%; }
 .hpt-title__name { margin: 0; line-height: 20px; font-weight: 700; font-stretch: expanded; text-transform: uppercase; }
 .hpt-title__link { line-height: 20px; border-bottom: 1px solid #000; }
 
-.hpt-logo { position: fixed; left: 50%; bottom: 48px; z-index: 30; height: calc(100vw * 96 / 1440); /* 96px pour un écran de 1440px, proportionnel à la largeur */ width: auto; object-fit: contain;
-  transform: translateX(-50%); mix-blend-mode: difference; pointer-events: none; transition: opacity .3s ease; }
-.hpt-logo--hidden { opacity: 0; }
+/* Logo noir, docké en bas au centre ; chaque hero le découpe (clip-path), il n'apparaît donc que sur les visuels. */
+.hpt-logo { position: fixed; left: 50%; bottom: 48px; z-index: 1; height: calc(100vw * 96 / 1440); /* 96px pour un écran de 1440px */ width: auto;
+  transform: translateX(-50%); pointer-events: none; transition: opacity .3s ease; }
+.hpt-logo-hidden .hpt-logo { opacity: 0; }
 
 @media (max-width: 767px) {
   .hpt-section { padding-bottom: 120px; }
