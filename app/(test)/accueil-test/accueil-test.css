@@ -16,8 +16,8 @@
 .hpt-title__link { line-height: 20px; border-bottom: 1px solid #000; }
 
 .hpt-logo { position: fixed; left: 50%; bottom: 80px; z-index: 30; height: 96px; width: auto; max-width: calc(100vw - 32px); object-fit: contain;
-  transform: translateX(-50%); mix-blend-mode: difference; pointer-events: none; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s ease; }
-.hpt-logo--hidden { transform: translate(-50%, calc(100% + 80px)); opacity: 0; }
+  transform: translateX(-50%); mix-blend-mode: difference; pointer-events: none; transition: opacity .3s ease; }
+.hpt-logo--hidden { opacity: 0; }
 
 @media (max-width: 767px) {
   .hpt-hero { aspect-ratio: 4 / 5; }

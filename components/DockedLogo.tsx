@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Logo docké en bas au centre : disparaît quand on scrolle vers le bas, réapparaît vers le haut. */
+/** Logo docké en bas au centre, immobile : disparaît (fondu) quand on scrolle vers le bas, réapparaît vers le haut. */
 export function DockedLogo({ src, alt }: { src: string; alt: string }) {
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
