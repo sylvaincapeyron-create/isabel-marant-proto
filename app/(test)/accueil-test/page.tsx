@@ -35,7 +35,7 @@ export default function HomeTestPage() {
               <Image src={h.src} alt="" fill unoptimized priority={i === 0} style={{ objectFit: "cover", objectPosition: h.position }} />
               {/* Logo fixe, découpé par le hero (clip-path) : visible seulement par-dessus les visuels. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/hp-test/logo-isabel-marant-noir.svg" alt={i === 0 ? "Isabel Marant" : ""} className="hpt-logo" />
+              <img src="/hp-test/logo-isabel-marant.svg" alt={i === 0 ? "Isabel Marant" : ""} className="hpt-logo" />
             </div>
             <div className="hpt-title">
               <p className="hpt-title__name">{h.title}</p>
