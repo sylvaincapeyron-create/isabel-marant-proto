@@ -15,10 +15,9 @@
 .hpt-title__name { margin: 0; line-height: 20px; font-weight: 700; font-stretch: expanded; text-transform: uppercase; }
 .hpt-title__link { line-height: 20px; border-bottom: 1px solid #000; }
 
-/* Logo blanc, docké en bas au centre ; chaque hero le découpe (clip-path), il n'apparaît donc que sur les visuels. */
+/* Logo (blanc ou noir selon le hero), toujours affiché, docké en bas au centre ; chaque hero le découpe (clip-path), il n'apparaît donc que sur les visuels. */
 .hpt-logo { position: fixed; left: 50%; bottom: 48px; z-index: 1; height: calc(100vw * 96 / 1440); /* 96px pour un écran de 1440px */ width: auto;
-  transform: translateX(-50%); pointer-events: none; transition: opacity .3s ease; }
-.hpt-logo-hidden .hpt-logo { opacity: 0; }
+  transform: translateX(-50%); pointer-events: none; }
 
 @media (max-width: 767px) {
   .hpt-section { padding-bottom: 120px; }
