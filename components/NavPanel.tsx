@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { navigation } from "@/lib/navigation";
 
 /** Bouton MENU + panneau de navigation à gauche ; le 2e niveau s'ouvre dans un panneau supplémentaire. */
-export function NavPanel() {
+export function NavPanel({ buttonClassName = "menu-button", children }: { buttonClassName?: string; children?: ReactNode }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const [open, setOpen] = useState(false);
   const [section, setSection] = useState<string | null>(null);
   const pathname = usePathname();
@@ -32,13 +35,19 @@ export function NavPanel() {
 
   return (
     <>
-      <button type="button" className="menu-button" aria-expanded={open} aria-controls="nav-panel" onClick={() => setOpen(true)} aria-label="Ouvrir le menu">
-        <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden focusable="false">
-          <rect y="0" width="20" height="1.5" fill="currentColor" />
-          <rect y="6.25" width="20" height="1.5" fill="currentColor" />
-          <rect y="12.5" width="20" height="1.5" fill="currentColor" />
-        </svg>
+      <button type="button" className={buttonClassName} aria-expanded={open} aria-controls="nav-panel" onClick={() => setOpen(true)} aria-label="Ouvrir le menu">
+        {children ?? (
+          <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden focusable="false">
+            <rect y="0" width="20" height="1.5" fill="currentColor" />
+            <rect y="6.25" width="20" height="1.5" fill="currentColor" />
+            <rect y="12.5" width="20" height="1.5" fill="currentColor" />
+          </svg>
+        )}
       </button>
+      {/* Panneaux rendus dans <body> : ils ne subissent pas les effets du header (mix-blend-mode, etc.). */}
+      {mounted &&
+        createPortal(
+          <>
       <div className={open ? "nav-overlay nav-overlay--open" : "nav-overlay"} onClick={() => setOpen(false)} aria-hidden />
       <aside id="nav-panel" className={open ? "nav-panel nav-panel--open" : "nav-panel"} aria-hidden={!open} inert={!open}>
         <div className="nav-panel__head">
@@ -93,6 +102,9 @@ export function NavPanel() {
           </>
         )}
       </aside>
+          </>,
+          document.body,
+        )}
     </>
   );
 }

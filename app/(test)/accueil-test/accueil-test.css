@@ -1,0 +1,25 @@
+/* Accueil de test (maquette Figma « IM — Design System »).
+   Police GT America non fournie : repli sur Helvetica / Arial. */
+.hpt { background: #fff; color: #000; font-family: "GT America", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; }
+
+/* Header et logo en mix-blend-mode : blancs, ils s'inversent selon ce qui passe dessous. */
+.hpt-head { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between;
+  padding: 16px; color: #fff; line-height: 16px; mix-blend-mode: difference; }
+.hpt-menu { display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+.hpt-menu img { display: block; width: 16px; height: 16px; }
+.hpt-head__right { display: flex; gap: 12px; }
+
+.hpt-section { display: flex; flex-direction: column; gap: 16px; padding-bottom: 240px; }
+.hpt-hero { position: relative; width: 100%; aspect-ratio: 1440 / 1152; background: #eee; overflow: hidden; }
+.hpt-title { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 0 16px; width: 360px; max-width: 100%; }
+.hpt-title__name { margin: 0; line-height: 20px; font-weight: 700; font-stretch: expanded; text-transform: uppercase; }
+.hpt-title__link { line-height: 20px; border-bottom: 1px solid #000; }
+
+.hpt-logo { position: fixed; left: 50%; bottom: 80px; z-index: 30; height: 96px; width: auto; max-width: calc(100vw - 32px); object-fit: contain;
+  transform: translateX(-50%); mix-blend-mode: difference; pointer-events: none; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s ease; }
+.hpt-logo--hidden { transform: translate(-50%, calc(100% + 80px)); opacity: 0; }
+
+@media (max-width: 767px) {
+  .hpt-hero { aspect-ratio: 4 / 5; }
+  .hpt-section { padding-bottom: 120px; }
+}
