@@ -15,7 +15,7 @@
 .hpt-title__name { margin: 0; line-height: 20px; font-weight: 700; font-stretch: expanded; text-transform: uppercase; }
 .hpt-title__link { line-height: 20px; border-bottom: 1px solid #000; }
 
-.hpt-logo { position: fixed; left: 50%; bottom: 48px; z-index: 30; height: 96px; width: auto; max-width: calc(100vw - 32px); object-fit: contain;
+.hpt-logo { position: fixed; left: 50%; bottom: 48px; z-index: 30; height: calc(100vw * 96 / 1440); /* 96px pour un écran de 1440px, proportionnel à la largeur */ width: auto; object-fit: contain;
   transform: translateX(-50%); mix-blend-mode: difference; pointer-events: none; transition: opacity .3s ease; }
 .hpt-logo--hidden { opacity: 0; }
 
