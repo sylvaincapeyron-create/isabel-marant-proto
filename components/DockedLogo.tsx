@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Logo docké en bas au centre, immobile : reste quand on scrolle vers le bas, disparaît (fondu) quand on scrolle vers le haut, revient en haut de page. */
+/** Logo docké en bas au centre, immobile : disparaît (fondu) quand on scrolle vers le bas, réapparaît quand on scrolle vers le haut. */
 export function DockedLogo({ src, alt }: { src: string; alt: string }) {
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
@@ -13,7 +13,7 @@ export function DockedLogo({ src, alt }: { src: string; alt: string }) {
       const y = window.scrollY;
       const delta = y - lastY.current;
       if (Math.abs(delta) < 4) return; // ignore les micro-mouvements
-      setHidden(delta < 0 && y > 0);
+      setHidden(delta > 0 && y > 0);
       lastY.current = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
