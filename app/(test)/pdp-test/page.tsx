@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { NavPanel } from "@/components/NavPanel";
 import { BuyPanel } from "./BuyPanel";
+import { ScrollHeader } from "./ScrollHeader";
 import "./pdp-test.css";
 
 export const metadata = { title: "PDP (test)" };
@@ -30,7 +31,7 @@ function Icon({ name }: { name: string }) {
 export default function ProductTestPage() {
   return (
     <div className="pdt">
-      <header className="pdt-head">
+      <ScrollHeader>
         <div className="pdt-head__side">
           <NavPanel buttonClassName="pdt-head__item"><Icon name="burger" /><span>Menu</span></NavPanel>
           <span className="pdt-head__item"><Icon name="search" /><span>Search</span></span>
@@ -41,7 +42,7 @@ export default function ProductTestPage() {
           <span className="pdt-head__item"><span>Login</span><Icon name="account" /></span>
           <span className="pdt-head__item"><span>Cart</span><Icon name="cart" /></span>
         </div>
-      </header>
+      </ScrollHeader>
 
       <main className="pdt-main">
         <div className="pdt-gallery">
