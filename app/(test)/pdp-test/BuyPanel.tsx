@@ -23,17 +23,19 @@ export function BuyPanel({ name, description, sizes }: { name: string; descripti
 
   return (
     <section className="pdt-buy" aria-label={name}>
-      <h1 className="pdt-buy__name">{name}</h1>
-      <p className="pdt-buy__desc">{description}</p>
-      <div id="pdt-sizes" className={open ? "pdt-sizes pdt-sizes--open" : "pdt-sizes"} inert={!open}>
-        <div className="pdt-sizes__clip">
-          <div className="pdt-sizes__list">
-            {sizes.map((s) => (
-              <button key={s} type="button" className="pdt-size" aria-pressed={size === s}
-                onClick={() => { setSize(s); setOpen(false); }}>
-                {s}
-              </button>
-            ))}
+      <div className="pdt-buy__info">
+        <h1 className="pdt-buy__name">{name}</h1>
+        <p className="pdt-buy__desc">{description}</p>
+        <div id="pdt-sizes" className={open ? "pdt-sizes pdt-sizes--open" : "pdt-sizes"} inert={!open}>
+          <div className="pdt-sizes__clip">
+            <div className="pdt-sizes__list">
+              {sizes.map((s) => (
+                <button key={s} type="button" className="pdt-size" aria-pressed={size === s}
+                  onClick={() => { setSize(s); setOpen(false); }}>
+                  {s}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
