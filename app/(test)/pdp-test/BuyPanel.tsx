@@ -1,0 +1,51 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+/** Nom, description, taille et CTA : bloc collé en bas de l'écran pendant tout le défilement des visuels. */
+export function BuyPanel({ name, description, sizes }: { name: string; description: string; sizes: string[] }) {
+  const [open, setOpen] = useState(false);
+  const [size, setSize] = useState<string | null>(null);
+  const [added, setAdded] = useState(false);
+
+  useEffect(() => {
+    if (!added) return;
+    const t = setTimeout(() => setAdded(false), 2000);
+    return () => clearTimeout(t);
+  }, [added]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <section className="pdt-buy" aria-label={name}>
+      <h1 className="pdt-buy__name">{name}</h1>
+      <p className="pdt-buy__desc">{description}</p>
+      <div id="pdt-sizes" className={open ? "pdt-sizes pdt-sizes--open" : "pdt-sizes"} inert={!open}>
+        <div className="pdt-sizes__clip">
+          <div className="pdt-sizes__list">
+            {sizes.map((s) => (
+              <button key={s} type="button" className="pdt-size" aria-pressed={size === s}
+                onClick={() => { setSize(s); setOpen(false); }}>
+                {s}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="pdt-buy__actions">
+        <button type="button" className="pdt-cta" aria-expanded={open} aria-controls="pdt-sizes" onClick={() => setOpen(!open)}>
+          {size ? `Size ${size}` : "Select size"}
+        </button>
+        {/* Sans taille choisie, le CTA ouvre le choix de taille. */}
+        <button type="button" className="pdt-cta pdt-cta--primary" onClick={() => (size ? setAdded(true) : setOpen(true))}>
+          <span aria-live="polite">{added ? "Added" : "Add to bag"}</span>
+        </button>
+      </div>
+    </section>
+  );
+}
