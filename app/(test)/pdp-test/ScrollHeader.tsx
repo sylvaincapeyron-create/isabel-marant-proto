@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 
 /** Header fixe : sort de l'écran au scroll vers le bas, revient au scroll vers le haut. */
-export function ScrollHeader({ children }: { children: ReactNode }) {
+export function ScrollHeader({ menu, menuCopy, children }: { menu: ReactNode; menuCopy: ReactNode; children: [ReactNode, ReactNode] }) {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
@@ -20,5 +20,18 @@ export function ScrollHeader({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  return <header className={hidden ? "pdt-head pdt-head--hidden" : "pdt-head"}>{children}</header>;
+  // Mêmes trois couches que le bloc produit ; le vrai bouton de menu n'est que dans la dernière.
+  return [1, 2, 3].map((layer) => {
+    const live = layer === 3;
+    const Tag = live ? "header" : "div";
+    return (
+      <Tag key={layer} className={`pdt-head pdt-ink pdt-ink--${layer}${hidden ? " pdt-head--hidden" : ""}`} aria-hidden={!live} inert={!live}>
+        <div className="pdt-head__side">
+          {live ? menu : menuCopy}
+          {children[0]}
+        </div>
+        {children[1]}
+      </Tag>
+    );
+  });
 }

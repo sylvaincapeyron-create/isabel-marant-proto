@@ -9,18 +9,20 @@ export const metadata = { title: "PDP (test)" };
 // PDP de test d'après la maquette Figma (IM — Design System, 4049:747) :
 // les visuels défilent, le bloc nom / description / taille / CTA reste affiché en bas.
 const product = {
-  name: "Sweatshirt Moby",
-  description: "Sweatshirt en coton à logo",
-  sizes: ["32", "34", "36", "38", "40", "42", "44"],
+  name: "Manteau Cardine",
+  description: "Manteau en tissu technique et fausse fourrure",
+  sizes: ["34", "36", "38", "40", "42"],
 };
 
 const visuals = [
-  { src: "/pdp-test/look.webp", alt: "Sweatshirt Moby, silhouette" },
-  { src: "/pdp-test/packshot.webp", alt: "Packshot", packshot: true },
-  { src: "/pdp-test/face.webp", alt: "Sweatshirt Moby, face" },
-  { src: "/pdp-test/dos.webp", alt: "Sweatshirt Moby, dos" },
-  { src: "/pdp-test/dos.webp", alt: "" },
-  { src: "/pdp-test/dos.webp", alt: "" },
+  { src: "/pdp-test/cardine-f.webp", alt: "Manteau Cardine, silhouette" },
+  { src: "/pdp-test/cardine-a.webp", alt: "Manteau Cardine, packshot", packshot: true },
+  { src: "/pdp-test/cardine-r.webp", alt: "Manteau Cardine, face" },
+  { src: "/pdp-test/cardine-e.webp", alt: "Manteau Cardine, dos" },
+  { src: "/pdp-test/cardine-y.webp", alt: "Manteau Cardine, ouvert" },
+  { src: "/pdp-test/cardine-x.webp", alt: "Manteau Cardine, col fermé" },
+  { src: "/pdp-test/cardine-d.webp", alt: "Manteau Cardine, détail du col" },
+  { src: "/pdp-test/cardine-w.webp", alt: "Manteau Cardine, détail de la fermeture" },
 ];
 
 function Icon({ name }: { name: string }) {
@@ -31,17 +33,19 @@ function Icon({ name }: { name: string }) {
 export default function ProductTestPage() {
   return (
     <div className="pdt">
-      <ScrollHeader>
-        <div className="pdt-head__side">
-          <NavPanel buttonClassName="pdt-head__item"><Icon name="burger" /><span>Menu</span></NavPanel>
-          <span className="pdt-head__item"><Icon name="search" /><span>Search</span></span>
-        </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/pdp-test/wordmark.svg" alt="Isabel Marant" width={221} height={48} className="pdt-head__logo" />
-        <div className="pdt-head__side pdt-head__side--right">
-          <span className="pdt-head__item"><span>Login</span><Icon name="account" /></span>
-          <span className="pdt-head__item"><span>Cart</span><Icon name="cart" /></span>
-        </div>
+      <ScrollHeader
+        menu={<NavPanel buttonClassName="pdt-head__item"><Icon name="burger" /><span>Menu</span></NavPanel>}
+        menuCopy={<span className="pdt-head__item"><Icon name="burger" /><span>Menu</span></span>}
+      >
+        <span className="pdt-head__item"><Icon name="search" /><span>Search</span></span>
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/pdp-test/wordmark.svg" alt="Isabel Marant" width={221} height={48} className="pdt-head__logo" />
+          <div className="pdt-head__side pdt-head__side--right">
+            <span className="pdt-head__item"><span>Login</span><Icon name="account" /></span>
+            <span className="pdt-head__item"><span>Cart</span><Icon name="cart" /></span>
+          </div>
+        </>
       </ScrollHeader>
 
       <main className="pdt-main">

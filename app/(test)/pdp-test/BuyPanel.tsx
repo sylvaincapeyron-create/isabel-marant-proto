@@ -23,22 +23,29 @@ export function BuyPanel({ name, description, sizes }: { name: string; descripti
 
   return (
     <section className="pdt-buy" aria-label={name}>
-      <div className="pdt-buy__info">
-        <h1 className="pdt-buy__name">{name}</h1>
-        <p className="pdt-buy__desc">{description}</p>
-        <div id="pdt-sizes" className={open ? "pdt-sizes pdt-sizes--open" : "pdt-sizes"} inert={!open}>
-          <div className="pdt-sizes__clip">
-            <div className="pdt-sizes__list">
-              {sizes.map((s) => (
-                <button key={s} type="button" className="pdt-size" aria-pressed={size === s}
-                  onClick={() => { setSize(s); setOpen(false); }}>
-                  {s}
-                </button>
-              ))}
+      {/* Trois couches superposées pour un texte noir ou blanc selon le visuel (voir pdp-test.css). Seule la dernière est active. */}
+      {[1, 2, 3].map((layer) => {
+        const live = layer === 3;
+        const Title = live ? "h1" : "p";
+        return (
+          <div key={layer} className={`pdt-buy__info pdt-ink pdt-ink--${layer}`} aria-hidden={!live} inert={!live}>
+            <Title className="pdt-buy__name">{name}</Title>
+            <p className="pdt-buy__desc">{description}</p>
+            <div id={live ? "pdt-sizes" : undefined} className={open ? "pdt-sizes pdt-sizes--open" : "pdt-sizes"} inert={!open}>
+              <div className="pdt-sizes__clip">
+                <div className="pdt-sizes__list">
+                  {sizes.map((s) => (
+                    <button key={s} type="button" className="pdt-size" aria-pressed={size === s}
+                      onClick={() => { setSize(s); setOpen(false); }}>
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
+        );
+      })}
       <div className="pdt-buy__actions">
         <button type="button" className="pdt-cta" aria-expanded={open} aria-controls="pdt-sizes" onClick={() => setOpen(!open)}>
           {size ? `Size ${size}` : "Select size"}
