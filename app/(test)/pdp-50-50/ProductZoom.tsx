@@ -33,7 +33,7 @@ function Details({ description, color }: Pick<Product, "description" | "color">)
 export function ProductZoom({ name, price, description, color, sizes, visuals, split }: Product) {
   const gallery = useRef<HTMLDivElement>(null);
   const cursors = useRef<(HTMLDivElement | null)[]>([]);
-  const animations = useRef<Animation[]>([]);
+  const animation = useRef<Animation | null>(null);
   const [zoomed, setZoomed] = useState(false);
   const [hover, setHover] = useState(false);
   const [open, setOpen] = useState(false);
@@ -46,10 +46,7 @@ export function ProductZoom({ name, price, description, color, sizes, visuals, s
     // Sur mobile, les visuels occupent déjà toute la largeur.
     if (!el || window.matchMedia("(max-width: 767px)").matches) return;
     const before = el.getBoundingClientRect();
-    // Nom et prix (couches visibles) : ils glissent d'un emplacement à l'autre dans la version `split`.
-    const texts = split ? [...document.querySelectorAll<HTMLElement>(".pdz-buy--ink :is(.pdz-buy__name, .pdz-buy__price)")] : [];
-    const textsBefore = texts.map((t) => t.getBoundingClientRect());
-    animations.current.forEach((a) => a.cancel());
+    animation.current?.cancel();
     flushSync(() => { setZoomed((z) => !z); setOpen(false); });
     const after = el.getBoundingClientRect();
     const ratio = after.width / before.width;
@@ -57,16 +54,11 @@ export function ProductZoom({ name, price, description, color, sizes, visuals, s
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // La mise en page est déjà finale : on n'anime qu'un transform, depuis l'ancienne taille et l'ancienne position.
     const shift = before.top - el.getBoundingClientRect().top;
-    const timing = { duration: 700, easing: "cubic-bezier(.7,0,.2,1)" };
-    const textsAfter = texts.map((t) => t.getBoundingClientRect());
-    animations.current = [
-      el.animate([{ transform: `translateY(${shift}px) scale(${1 / ratio})` }, { transform: "none" }], timing),
-      ...texts.map((t, i) => {
-        const [a, b] = [textsBefore[i], textsAfter[i]];
-        return t.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width})` }, { transform: "none" }], timing);
-      }),
-    ];
-  }, [split]);
+    animation.current = el.animate(
+      [{ transform: `translateY(${shift}px) scale(${1 / ratio})` }, { transform: "none" }],
+      { duration: 700, easing: "cubic-bezier(.7,0,.2,1)" },
+    );
+  }, []);
 
   useEffect(() => {
     if (!open && !zoomed) return;
@@ -145,6 +137,14 @@ export function ProductZoom({ name, price, description, color, sizes, visuals, s
           </section>
         );
       })}
+
+      {/* Version `split` : nom et prix en grand, en bas à gauche, affichés seulement en 100 %. */}
+      {split && INK.map((layer) => (
+        <div key={layer} className={`pdz-title pdz-ink pdz-ink--${layer}`} aria-hidden>
+          <p className="pdz-title__name">{name}</p>
+          <p>{price}</p>
+        </div>
+      ))}
 
       {/* Curseur « + » (agrandir) ou « − » (réduire). */}
       {INK.map((layer, i) => (

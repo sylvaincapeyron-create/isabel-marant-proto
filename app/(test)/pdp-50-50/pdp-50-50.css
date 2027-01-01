@@ -85,15 +85,29 @@ button.pdz-head__item { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) { .pdz *, .pdz *::after { transition: none !important; } }
 
-/* Version `split` : contenu de la buybox à 25 % de l'écran (360px en 1440), textes d'interface en 10px.
-   En 100 %, nom et prix quittent la buybox pour le bas gauche, seuls les CTA restent à droite. */
+/* Version `split` : contenu de la buybox à 25 % de l'écran (360px en 1440), textes d'interface en 10px. */
 .pdz--split :is(.pdz-head__item, .pdz-cta, .pdz-size, .pdz-desc, .pdz-color) { font-size: 10px; }
-.pdz--split :is(.pdz-buy__name, .pdz-buy__price) { transform-origin: 0 0; }
+.pdz-title { display: none; }
 @media (min-width: 768px) {
   .pdz--split .pdz-buy { right: 16px; width: 25%; padding: 0; }
-  .pdz--split .pdz-buy__head { transition: none; }
   .pdz--split .pdz-buy__name { white-space: nowrap; }
-  .pdz--split .pdz-main--zoomed .pdz-buy__head { position: fixed; left: 16px; bottom: 16px; align-items: center; flex-wrap: nowrap; gap: 32px; padding: 0; }
+
+  /* Passage en 100 % : 1. nom et prix, description, coloris s'effacent l'un après l'autre, sans bouger ;
+     2. nom et prix arrivent par le bas de l'écran. Au retour : 1. ils repartent ; 2. les infos reviennent dans le même ordre. */
+  .pdz--split .pdz-buy__head, .pdz--split .pdz-main--zoomed .pdz-buy__head { padding-bottom: 4px; }
+  .pdz--split .pdz-main--zoomed .pdz-fold--details { grid-template-rows: 1fr; }
+  .pdz--split .pdz-buy--live .pdz-fold--details > div, .pdz--split .pdz-main--zoomed .pdz-buy--live .pdz-fold--details > div { visibility: inherit; opacity: 1; transition: none; }
+  .pdz--split .pdz-buy--ink .pdz-buy__head, .pdz--split .pdz-desc, .pdz--split .pdz-color { transition: opacity .3s calc(.4s + var(--step) * .1s), visibility 0s calc(.4s + var(--step) * .1s); }
+  .pdz--split .pdz-buy__head { --step: 0; }
+  .pdz--split .pdz-desc { --step: 1; }
+  .pdz--split .pdz-color { --step: 2; }
+  .pdz--split .pdz-main--zoomed :is(.pdz-buy--ink .pdz-buy__head, .pdz-desc, .pdz-color) { opacity: 0; visibility: hidden; transition: opacity .2s calc(var(--step) * .1s), visibility 0s calc(.2s + var(--step) * .1s); }
+
+  .pdz-title { position: fixed; z-index: 1; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 32px; pointer-events: none; white-space: nowrap; }
+  .pdz-title__name { font-size: 28px; line-height: 32px; font-weight: 800; text-transform: uppercase; }
+  .pdz-title p { opacity: 0; transform: translateY(48px); transition: opacity .2s, transform .3s cubic-bezier(.6,0,.8,.4); }
+  .pdz-main--zoomed .pdz-title p { opacity: 1; transform: none; transition: opacity .5s .4s, transform .6s .4s cubic-bezier(.2,.7,.2,1); }
+  .pdz-main--zoomed .pdz-title p + p { transition-delay: .5s; }
 }
 
 /* Petits écrans : la colonne de droite est trop étroite pour deux boutons côte à côte. */
@@ -109,8 +123,6 @@ button.pdz-head__item { cursor: pointer; }
   .pdz--split .pdz-buy__name { font-size: 16px; line-height: 20px; }
   .pdz--split .pdz-color__list i { width: 48px; height: 64px; }
 }
-/* Après les règles ci-dessus : le nom garde sa grande taille en 100 % sur tous les écrans larges. */
-@media (min-width: 768px) { .pdz--split .pdz-main--zoomed .pdz-buy__name { font-size: 28px; line-height: 32px; } }
 
 /* Mobile : visuels déjà à 100 %, buybox réduite, détails sous le premier visuel. */
 @media (max-width: 767px) {
