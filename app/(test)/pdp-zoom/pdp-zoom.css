@@ -1,4 +1,4 @@
-/* PDP 50/50 + zoom. Propriétés de police en version longue : la minification casse « font » + « font-stretch ».
+/* PDP images 75 % + zoom. Propriétés de police en version longue : la minification casse « font » + « font-stretch ».
    Aktiv Grotesk Extended non fournie : repli provisoire sur Archivo élargie (libre). */
 @font-face { font-family: "Archivo PDP"; src: url("/fonts/Archivo-Variable.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 
@@ -26,13 +26,13 @@ button.pdz-head__item { cursor: pointer; }
 .pdz-head__logo { display: block; margin-top: 16px; }
 
 /* Galerie */
-.pdz-gallery { width: 50%; transform-origin: 0 0; overflow-anchor: none; }
+.pdz-gallery { width: 75%; transform-origin: 0 0; overflow-anchor: none; }
 .pdz-main--zoomed .pdz-gallery { width: 100%; }
 .pdz-visual { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: 0; background: #f3f3f3; }
 .pdz-inline, .pdz-bar { display: none; }
 
 /* Buybox centrée dans la hauteur de l'écran. Tailles ouvertes : décalée d'une demi-rangée pour que les boutons ne bougent pas. */
-.pdz-buy { --side: 16px; position: fixed; z-index: 1; right: var(--side); top: 50%; transform: translateY(-50%); transition: transform .3s cubic-bezier(.2,.7,.2,1); width: min(360px, calc(50% - 2 * var(--side))); pointer-events: none; }
+.pdz-buy { --side: 16px; position: fixed; z-index: 1; right: var(--side); top: 50%; transform: translateY(-50%); transition: transform .3s cubic-bezier(.2,.7,.2,1); width: min(360px, calc(25% - 2 * var(--side))); pointer-events: none; }
 .pdz-buy--open { transform: translateY(calc(-50% - 24.5px)); }
 .pdz-buy__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 4px; transition: padding-bottom var(--t); }
 .pdz-main--zoomed .pdz-buy__head { padding-bottom: 16px; }
@@ -53,7 +53,7 @@ button.pdz-head__item { cursor: pointer; }
 .pdz-main--zoomed .pdz-buy--live .pdz-fold--details > div { visibility: hidden; opacity: 0; transition: opacity .2s, visibility 0s .2s; }
 
 .pdz-desc { padding-bottom: 32px; }
-.pdz-color { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; padding-bottom: 32px; }
+.pdz-color { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 4px; padding-bottom: 32px; }
 .pdz-color span { color: #999; }
 .pdz-color__list { display: flex; gap: 4px; }
 .pdz-color__list i { width: 60px; height: 80px; background: #f3f3f3; }
@@ -84,6 +84,14 @@ button.pdz-head__item { cursor: pointer; }
 }
 
 @media (prefers-reduced-motion: reduce) { .pdz *, .pdz *::after { transition: none !important; } }
+
+/* Petits écrans : la colonne de droite est trop étroite pour deux boutons côte à côte. */
+@media (min-width: 768px) and (max-width: 1399px) {
+  .pdz-buy__actions { grid-template-columns: 1fr; }
+  .pdz-buy__head { flex-wrap: wrap; gap: 0 16px; }
+  .pdz-buy__name { font-size: 16px; line-height: 20px; }
+  .pdz-color__list i { width: 48px; height: 64px; }
+}
 
 /* Mobile : visuels déjà à 100 %, buybox réduite, détails sous le premier visuel. */
 @media (max-width: 767px) {
