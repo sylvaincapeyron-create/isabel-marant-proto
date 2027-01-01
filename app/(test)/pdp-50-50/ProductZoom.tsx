@@ -11,10 +11,9 @@ type Product = {
   color: string;
   sizes: string[];
   visuals: { src: string; alt: string }[];
-  centered?: boolean;
 };
 
-const INK = [1, 2, 3];
+const INK = [1, 2];
 
 function Details({ description, color }: Pick<Product, "description" | "color">) {
   return (
@@ -29,13 +28,12 @@ function Details({ description, color }: Pick<Product, "description" | "color">)
   );
 }
 
-/** Galerie à 50 ou 75 % + buybox complète ; au clic sur un visuel, galerie à 100 % + buybox réduite (et inversement). */
-export function ProductZoom({ name, price, description, color, sizes, visuals, centered = false }: Product) {
+/** Galerie à 50 % + buybox complète ; au clic sur un visuel, galerie à 100 % + buybox réduite (et inversement). */
+export function ProductZoom({ name, price, description, color, sizes, visuals }: Product) {
   const gallery = useRef<HTMLDivElement>(null);
   const cursors = useRef<(HTMLDivElement | null)[]>([]);
   const animation = useRef<Animation | null>(null);
   const [zoomed, setZoomed] = useState(false);
-  const [atTop, setAtTop] = useState(true);
   const [hover, setHover] = useState(false);
   const [open, setOpen] = useState(false);
   const [size, setSize] = useState<string | null>(null);
@@ -78,14 +76,6 @@ export function ProductZoom({ name, price, description, color, sizes, visuals, c
     return () => clearTimeout(t);
   }, [added]);
 
-  useEffect(() => {
-    if (!centered) return;
-    const onScroll = () => setAtTop(window.scrollY <= 0);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [centered]);
-
   const moveCursor = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     cursors.current.forEach((c) => { if (c) c.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`; });
@@ -93,7 +83,7 @@ export function ProductZoom({ name, price, description, color, sizes, visuals, c
   };
 
   return (
-    <main className={`pdz-main${zoomed ? " pdz-main--zoomed" : ""}${centered && atTop && !zoomed ? " pdz-main--centered" : ""}${open ? " pdz-main--open" : ""}`}>
+    <main className={zoomed ? "pdz-main pdz-main--zoomed" : "pdz-main"}>
       <div ref={gallery} className="pdz-gallery" onPointerMove={moveCursor} onPointerLeave={() => setHover(false)}>
         {visuals.map((v, i) => (
           <Fragment key={v.src}>
@@ -109,7 +99,7 @@ export function ProductZoom({ name, price, description, color, sizes, visuals, c
       </div>
 
       <div className="pdz-bar" aria-hidden />
-      {/* Nom et prix en trois couches (noir ou blanc selon le visuel), puis le bloc actif. Les quatre ont la même structure. */}
+      {/* Nom et prix en deux couches (noir ou blanc selon le visuel), puis le bloc actif. Toutes ont la même structure. */}
       {[...INK, 0].map((layer) => {
         const live = layer === 0;
         const Title = live ? "h1" : "p";
@@ -136,7 +126,7 @@ export function ProductZoom({ name, price, description, color, sizes, visuals, c
               <button type="button" className="pdz-cta" aria-expanded={open} aria-controls="pdz-sizes" onClick={() => setOpen(!open)}>
                 <span>{size ? `Size ${size}` : "Select size"}</span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/pdp-zoom/chevron.svg" alt="" width={12} height={12} />
+                <img src="/pdp-50-50/chevron.svg" alt="" width={12} height={12} />
               </button>
               {/* Sans taille choisie, le CTA ouvre le choix de taille. */}
               <button type="button" className="pdz-cta pdz-cta--primary" onClick={() => (size ? setAdded(true) : setOpen(true))}>
