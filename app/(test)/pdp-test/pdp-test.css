@@ -1,0 +1,72 @@
+/* PDP de test. Titres et UI en propriétés longues : la minification casse « font » + « font-stretch ».
+   Aktiv Grotesk Extended non fournie : repli provisoire sur Archivo élargie (libre). */
+@font-face { font-family: "Archivo PDP"; src: url("/fonts/Archivo-Variable.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+
+.pdt { position: relative; background: #fff; color: #000; font-family: "Aktiv Grotesk Extended", "Archivo PDP", Arial, sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; font-stretch: 125%; }
+.pdt-head__item, .pdt-cta, .pdt-size { font-family: "Aktiv Grotesk Extended", "Archivo PDP", Arial, sans-serif; font-size: 11px; line-height: 16px; font-weight: 600; font-stretch: 125%; letter-spacing: .4px; text-transform: uppercase; color: inherit; }
+
+/* Texte sans fond, noir sur visuel clair et blanc sur visuel foncé, sans teinte même sur un produit coloré.
+   Trois copies superposées : 1. désature le visuel sous les lettres, 2. l'inverse, 3. pousse le contraste.
+   Ne pas isoler ces couches (z-index, transform ou opacity sur un parent). */
+.pdt-ink { --ink: #fff; --ink-invert: 1; color: var(--ink); }
+.pdt-ink--1 { mix-blend-mode: saturation; }
+.pdt-ink--2 { mix-blend-mode: difference; }
+.pdt-ink--3 { mix-blend-mode: color-dodge; --ink: #808080; --ink-invert: .5; }
+
+/* Header fixe sans fond, couleurs inversées selon le visuel (comme le bloc produit). */
+.pdt-head { transition: transform .3s cubic-bezier(.2,.7,.2,1); position: fixed; top: 0; left: 0; right: 0; z-index: 2; padding: 16px; display: flex; justify-content: space-between; align-items: flex-start; }
+.pdt-head--hidden { transform: translateY(-100%); }
+.pdt:has(.pdt-head :focus-visible) .pdt-head { transform: none; }
+.pdt-head img { filter: invert(var(--ink-invert)); }
+.pdt-head__side { display: flex; gap: 16px; flex: 1 0 0; }
+.pdt-head__side--right { justify-content: flex-end; }
+.pdt-head__item { display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; }
+button.pdt-head__item { cursor: pointer; }
+.pdt-head__item img { display: block; }
+.pdt-head__logo { display: block; margin-top: 16px; }
+
+.pdt-main { position: relative; }
+.pdt-gallery { display: grid; grid-template-columns: 1fr 1fr; }
+.pdt-visual { position: relative; aspect-ratio: 3 / 4; background: #f5f5f5; container-type: inline-size; }
+.pdt-visual__frame { position: absolute; inset: 0; }
+.pdt-visual__frame--cutout { background: #f3f3f3; overflow: hidden; }
+/* Packshot centré dans l'espace visible au-dessus du bloc fixe (162px). */
+.pdt-visual--packshot { background: #fff; }
+.pdt-visual--packshot .pdt-visual__frame { inset: auto; left: 50%; top: calc((min(133.33cqw, 100svh) - 162px) / 2); height: min(59.26cqw, 100svh - 194px); aspect-ratio: 3 / 4; transform: translate(-50%, -50%); }
+
+/* Bloc fixe sans fond, superposé à la galerie : textes et CTA partagent la même cellule et sont collés séparément. */
+.pdt-buy { position: absolute; inset: 0 0 0 50%; display: grid; align-items: end; pointer-events: none; --pdt-side: 32px; --pdt-bottom: 32px; }
+.pdt-buy > * { grid-area: 1 / 1; min-width: 0; }
+.pdt-buy__info { position: sticky; bottom: calc(48px + var(--pdt-bottom)); margin-bottom: calc(48px + var(--pdt-bottom)); padding: 0 var(--pdt-side); }
+.pdt-buy__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 2px; }
+.pdt-buy__price { margin: 0; flex: none; }
+.pdt-buy__name { margin: 0; font-family: "Aktiv Grotesk Extended", "Archivo PDP", Arial, sans-serif; font-size: 24px; line-height: 28px; font-weight: 800; font-stretch: 125%; text-transform: uppercase; }
+.pdt-buy__desc { margin: 0; padding-bottom: 32px; }
+.pdt-buy__actions { position: sticky; bottom: 0; padding: 0 var(--pdt-side) var(--pdt-bottom); pointer-events: auto; display: grid; grid-template-columns: 1fr 1fr; }
+.pdt-cta { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 16px; border: 1px solid #000; border-radius: 0; background: #fff; cursor: pointer; }
+.pdt-cta__chevron { display: block; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.pdt-cta[aria-expanded="true"] .pdt-cta__chevron { transform: rotate(-90deg); }
+.pdt-cta--primary { background: #000; color: #fff; }
+
+.pdt-sizes { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s cubic-bezier(.2,.7,.2,1); }
+.pdt-sizes--open { pointer-events: auto; grid-template-rows: 1fr; }
+.pdt-sizes__clip { overflow: hidden; min-height: 0; }
+.pdt-sizes__list { display: flex; padding-bottom: 16px; }
+.pdt-size { flex: 1 0 0; height: 48px; padding: 0; border: 0; border-radius: 0; background: none; cursor: pointer; }
+.pdt-size[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+@media (hover: hover) { .pdt-size:not([aria-pressed="true"]):hover { text-decoration: underline; text-underline-offset: 4px; } }
+.pdt button:focus-visible { outline: 2px solid #000; outline-offset: -4px; }
+.pdt button.pdt-head__item:focus-visible, .pdt button.pdt-cta--primary:focus-visible, .pdt button.pdt-size:focus-visible { outline-color: #fff; }
+@media (prefers-reduced-motion: reduce) { .pdt-sizes, .pdt-head, .pdt-cta__chevron { transition: none; } }
+
+/* Mobile : une colonne de visuels, bloc fixe sur toute la largeur. */
+@media (max-width: 767px) {
+  .pdt-head__item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pdt-head__item { position: relative; padding: 16px; margin: -16px; }
+  .pdt-head__side { gap: 32px; }
+  .pdt-head__logo { width: 148px; height: auto; margin-top: 0; }
+  .pdt-gallery { grid-template-columns: 1fr; }
+  .pdt-buy__name { font-size: 20px; line-height: 24px; }
+  .pdt-visual--packshot .pdt-visual__frame { top: 50%; height: 59.26cqw; }
+  .pdt-buy { left: 0; --pdt-side: 16px; --pdt-bottom: calc(16px + env(safe-area-inset-bottom)); }
+}
