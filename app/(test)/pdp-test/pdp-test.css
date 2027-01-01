@@ -29,6 +29,7 @@ button.pdt-head__item { cursor: pointer; }
 .pdt-gallery { display: grid; grid-template-columns: 1fr 1fr; }
 .pdt-visual { position: relative; aspect-ratio: 3 / 4; background: #f5f5f5; container-type: inline-size; }
 .pdt-visual__frame { position: absolute; inset: 0; }
+.pdt-visual__frame--cutout { background: #f3f3f3; overflow: hidden; }
 /* Packshot centré dans l'espace visible au-dessus du bloc fixe (162px). */
 .pdt-visual--packshot { background: #fff; }
 .pdt-visual--packshot .pdt-visual__frame { inset: auto; left: 50%; top: calc((min(133.33cqw, 100svh) - 162px) / 2); height: min(59.26cqw, 100svh - 194px); aspect-ratio: 3 / 4; transform: translate(-50%, -50%); }

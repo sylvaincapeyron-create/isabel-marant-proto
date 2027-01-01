@@ -9,21 +9,21 @@ export const metadata = { title: "PDP (test)" };
 // PDP de test d'après la maquette Figma (IM — Design System, 4049:747) :
 // les visuels défilent, le bloc nom / description / taille / CTA reste affiché en bas.
 const product = {
-  name: "Manteau Cardine",
-  price: "1 090€",
-  description: "technical fabric and faux fur coat",
-  sizes: ["34", "36", "38", "40", "42"],
+  name: "Sweatshirt Moby",
+  price: "350€",
+  description: "vinyl print cotton sweatshirt",
+  sizes: ["32", "34", "36", "38", "40", "42", "44"],
 };
 
+// « cutout » : packshot détouré, cadré sur fond gris comme dans la maquette.
+const cutout = { inset: "auto", left: "-0.42%", top: "13.36%", width: "100.83%", height: "94.53%" } as const;
 const visuals = [
-  { src: "/pdp-test/cardine-f.webp", alt: "Manteau Cardine, silhouette" },
-  { src: "/pdp-test/cardine-a.webp", alt: "Manteau Cardine, packshot", packshot: true },
-  { src: "/pdp-test/cardine-r.webp", alt: "Manteau Cardine, face" },
-  { src: "/pdp-test/cardine-e.webp", alt: "Manteau Cardine, dos" },
-  { src: "/pdp-test/cardine-y.webp", alt: "Manteau Cardine, ouvert" },
-  { src: "/pdp-test/cardine-x.webp", alt: "Manteau Cardine, col fermé" },
-  { src: "/pdp-test/cardine-d.webp", alt: "Manteau Cardine, détail du col" },
-  { src: "/pdp-test/cardine-w.webp", alt: "Manteau Cardine, détail de la fermeture" },
+  { src: "/pdp-test/vinyle-look.webp", alt: `${product.name}, silhouette` },
+  { src: "/pdp-test/vinyle-packshot.webp", alt: `${product.name}, packshot`, cutout: true, packshot: true },
+  { src: "/pdp-test/vinyle-face.webp", alt: `${product.name}, face` },
+  { src: "/pdp-test/vinyle-detail.webp", alt: `${product.name}, détail du motif` },
+  { src: "/pdp-test/vinyle-dos.webp", alt: `${product.name}, dos` },
+  { src: "/pdp-test/vinyle-packshot.webp", alt: "", cutout: true },
 ];
 
 function Icon({ name }: { name: string }) {
@@ -53,8 +53,8 @@ export default function ProductTestPage() {
         <div className="pdt-gallery">
           {visuals.map((v, i) => (
             <div key={i} className={v.packshot ? "pdt-visual pdt-visual--packshot" : "pdt-visual"}>
-              <div className="pdt-visual__frame">
-                <Image src={v.src} alt={v.alt} fill unoptimized priority={i < 2} style={{ objectFit: "cover" }} />
+              <div className={v.cutout ? "pdt-visual__frame pdt-visual__frame--cutout" : "pdt-visual__frame"}>
+                <Image src={v.src} alt={v.alt} fill unoptimized priority={i < 2} style={{ objectFit: "cover", ...(v.cutout && cutout) }} />
               </div>
             </div>
           ))}
