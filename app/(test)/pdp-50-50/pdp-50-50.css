@@ -78,9 +78,9 @@ button.pdz-head__item { cursor: pointer; }
 .pdz button:focus-visible { outline: 2px solid #000; outline-offset: -4px; }
 .pdz button.pdz-cta:focus-visible, .pdz button.pdz-head__item:focus-visible { outline-color: #fff; }
 
-/* Curseur */
-.pdz-cursor { display: none; position: fixed; z-index: 1; top: 0; left: 0; pointer-events: none; }
-.pdz-cursor::before, .pdz-cursor::after { content: ""; position: absolute; left: -16px; top: -1px; width: 32px; height: 2px; background: #fff; }
+/* Curseur : carré noir de 48px (signe blanc de 16px + 16px de marge intérieure), centré sur le pointeur. */
+.pdz-cursor { display: none; position: fixed; z-index: 1; top: -24px; left: -24px; width: 48px; height: 48px; background: #000; pointer-events: none; }
+.pdz-cursor::before, .pdz-cursor::after { content: ""; position: absolute; left: 16px; top: 23px; width: 16px; height: 2px; background: #fff; }
 .pdz-cursor::after { transform: rotate(90deg); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
 /* Zoomé : la barre verticale se couche sur l'horizontale, le + devient −. */
 .pdz-main--zoomed .pdz-cursor::after { transform: none; }

@@ -3,17 +3,9 @@
 import Image from "next/image";
 import { Fragment, useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { flushSync } from "react-dom";
+import type { TestProduct } from "./products";
 
-type Product = {
-  name: string;
-  price: string;
-  description: string;
-  color: string;
-  sizes: string[];
-  soldOut: string[];
-  visuals: { src: string; alt: string }[];
-  split: boolean;
-};
+type Product = TestProduct & { split: boolean };
 
 const INK = [1, 2];
 
@@ -33,7 +25,7 @@ function Details({ description, color }: Pick<Product, "description" | "color">)
 /** Galerie à 50 % + buybox complète ; au clic sur un visuel, galerie à 100 % + buybox réduite (et inversement). */
 export function ProductZoom({ name, price, description, color, sizes, soldOut, visuals, split }: Product) {
   const gallery = useRef<HTMLDivElement>(null);
-  const cursors = useRef<(HTMLDivElement | null)[]>([]);
+  const cursor = useRef<HTMLDivElement>(null);
   const animation = useRef<Animation | null>(null);
   const [zoomed, setZoomed] = useState(false);
   const [hover, setHover] = useState(false);
@@ -84,7 +76,7 @@ export function ProductZoom({ name, price, description, color, sizes, soldOut, v
 
   const moveCursor = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
-    cursors.current.forEach((c) => { if (c) c.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`; });
+    if (cursor.current) cursor.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
     setHover(true);
   };
 
@@ -153,11 +145,8 @@ export function ProductZoom({ name, price, description, color, sizes, soldOut, v
         </div>
       ))}
 
-      {/* Curseur « + » (agrandir) ou « − » (réduire). */}
-      {INK.map((layer, i) => (
-        <div key={layer} ref={(el) => { cursors.current[i] = el; }} aria-hidden
-          className={`pdz-cursor pdz-ink pdz-ink--${layer}${hover ? " pdz-cursor--on" : ""}`} />
-      ))}
+      {/* Curseur : carré noir, « + » (agrandir) ou « − » (réduire). */}
+      <div ref={cursor} aria-hidden className={hover ? "pdz-cursor pdz-cursor--on" : "pdz-cursor"} />
     </main>
   );
 }
