@@ -5,7 +5,7 @@
 /* clip : la galerie dépasse à droite pendant la réduction, sans faire apparaître de barre de défilement. */
 .pdz { --t: .7s cubic-bezier(.7,0,.2,1); position: relative; overflow-x: clip; background: #fff; color: #000; font-family: "Aktiv Grotesk Extended", "Archivo PDP", Arial, sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; font-stretch: 125%; }
 .pdz p, .pdz h1 { margin: 0; }
-.pdz-head__item, .pdz-cta, .pdz-size, .pdz-desc, .pdz-color { font-family: "Aktiv Grotesk Extended", "Archivo PDP", Arial, sans-serif; font-size: 11px; line-height: 16px; font-weight: 600; font-stretch: 125%; letter-spacing: .4px; text-transform: uppercase; color: inherit; }
+.pdz-head__item, .pdz-drop, .pdz-drop__toggle, .pdz-cta, .pdz-size, .pdz-desc, .pdz-color { font-family: "Aktiv Grotesk Extended", "Archivo PDP", Arial, sans-serif; font-size: 10px; line-height: 16px; font-weight: 600; font-stretch: 125%; letter-spacing: .4px; text-transform: uppercase; color: inherit; }
 
 /* Texte sans fond, noir sur visuel clair et blanc sur visuel foncé, sans teinte même sur un produit coloré.
    Deux copies superposées : 1. désature le visuel sous les lettres, 2. l'inverse. Pas de 3e couche de contraste :
@@ -27,18 +27,17 @@ button.pdz-head__item { cursor: pointer; }
 .pdz-head__logo { display: block; margin-top: 16px; }
 
 /* Galerie */
-.pdz-gallery { width: 50%; transform-origin: 0 0; overflow-anchor: none; }
+.pdz-gallery { display: flex; flex-direction: column; gap: 4px; width: 50%; transform-origin: 0 0; overflow-anchor: none; }
 .pdz-main--zoomed .pdz-gallery { width: 100%; }
 .pdz-visual { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: 0; background: #f3f3f3; }
 .pdz-inline, .pdz-bar { display: none; }
 
-/* Buybox en bas de l'écran, sur 25 % de la largeur, marge intérieure de 16px. */
-.pdz-buy { position: fixed; z-index: 1; right: 0; bottom: 16px; width: 25%; padding: 0 16px; pointer-events: none; }
-.pdz-buy__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 4px; transition: padding-bottom var(--t); }
+/* Buybox en bas à droite : 448px, ou la moitié droite moins ses marges sur un petit écran. */
+.pdz-buy { position: fixed; z-index: 1; right: 16px; bottom: 16px; width: min(448px, calc(50% - 32px)); pointer-events: none; }
+.pdz-buy__head { padding-bottom: 2px; transition: padding-bottom var(--t); }
 .pdz-main--zoomed .pdz-buy__head { padding-bottom: 16px; }
 .pdz-buy__name { font-family: inherit; font-size: 20px; line-height: 24px; font-weight: 800; font-stretch: 125%; letter-spacing: 0; text-transform: uppercase; }
-.pdz-buy__price { flex: none; }
-/* Couches de couleur : seuls le nom et le prix sont peints. Bloc actif : tout le reste. */
+/* Couches de couleur : seul le nom est peint. Bloc actif : tout le reste. */
 .pdz-buy--ink > :not(.pdz-buy__head), .pdz-buy--ink .pdz-fold > div { visibility: hidden; }
 .pdz-buy--live .pdz-buy__head { opacity: 0; }
 
@@ -53,24 +52,29 @@ button.pdz-head__item { cursor: pointer; }
 .pdz-main--zoomed .pdz-buy--live .pdz-fold--details > div { visibility: hidden; opacity: 0; transition: opacity .2s, visibility 0s .2s; }
 
 .pdz-desc { padding-bottom: 32px; }
-.pdz-color { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 4px; padding-bottom: 32px; }
+/* Bordures dessinées à l'intérieur, comme dans la maquette : 16px de marge = 1px de bordure + 15px. */
+.pdz-color { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; padding: 15px 15px 16px; border: 1px solid #f2f2f2; border-bottom: 0; }
 .pdz-color span { color: #999; }
-.pdz-color__list { display: flex; gap: 4px; }
+.pdz-color__list { display: flex; }
 .pdz-color__list i { width: 60px; height: 80px; background: #f3f3f3; }
 
-.pdz-sizes { display: flex; border: 1px solid #000; border-bottom: 0; background: #fff; }
-.pdz-size { flex: 1 0 0; height: 48px; padding: 0; border: 0; border-radius: 0; background: none; cursor: pointer; }
-.pdz-size[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-@media (hover: hover) { .pdz-size:not([aria-pressed="true"]):hover { text-decoration: underline; text-underline-offset: 4px; } }
-.pdz-buy__actions { display: grid; grid-template-columns: 1fr 1fr; }
-.pdz-buy--live .pdz-buy__actions { pointer-events: auto; }
-.pdz-cta { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 48px; padding: 0 20px; border: 1px solid #000; border-radius: 0; background: #fff; white-space: nowrap; cursor: pointer; }
-.pdz-cta img { display: block; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
-.pdz-cta[aria-expanded="true"] img { transform: rotate(-90deg); }
-.pdz-cta--primary { justify-content: center; background: #000; color: #fff; }
+.pdz-drop { position: relative; border: 1px solid #000; background: #fff; }
+.pdz-buy--live :is(.pdz-drop, .pdz-cta) { pointer-events: auto; }
+.pdz-drop__toggle { display: flex; align-items: center; gap: 8px; width: 100%; height: 46px; padding: 0 15px; border: 0; border-radius: 0; background: none; cursor: pointer; }
+.pdz-drop__toggle img { display: block; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.pdz-drop--open .pdz-drop__toggle img { transform: scaleY(-1); }
+.pdz-drop__guide { position: absolute; top: 15px; right: 15px; height: 16px; box-shadow: inset 0 -1px #000; opacity: 0; transition: opacity .2s; }
+.pdz-drop--open .pdz-drop__guide { opacity: 1; transition-delay: .1s; }
+.pdz-sizes { display: flex; padding: 1px 15px 15px; }
+.pdz-size { flex: 1 0 0; height: 48px; padding: 0; border: solid #f2f2f2; border-width: 1px 1px 1px 0; border-radius: 0; background: #fff; cursor: pointer; }
+.pdz-size:first-child { border-left-width: 1px; }
+.pdz-size:disabled { color: #999; cursor: default; }
+.pdz-size[aria-pressed="true"] { border-color: #000; background: #000; color: #fff; }
+@media (hover: hover) { .pdz-size:not(:disabled, [aria-pressed="true"]):hover { background: #f3f3f3; } }
+.pdz-cta { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 48px; padding: 0 20px; border: 0; border-radius: 0; background: #000; color: #fff; white-space: nowrap; cursor: pointer; }
 
 .pdz button:focus-visible { outline: 2px solid #000; outline-offset: -4px; }
-.pdz button.pdz-cta--primary:focus-visible, .pdz button.pdz-head__item:focus-visible { outline-color: #fff; }
+.pdz button.pdz-cta:focus-visible, .pdz button.pdz-head__item:focus-visible { outline-color: #fff; }
 
 /* Curseur */
 .pdz-cursor { display: none; position: fixed; z-index: 1; top: 0; left: 0; pointer-events: none; }
@@ -85,16 +89,12 @@ button.pdz-head__item { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) { .pdz *, .pdz *::after { transition: none !important; } }
 
-/* Version `split` : contenu de la buybox à 25 % de l'écran (360px en 1440), textes d'interface en 10px. */
-.pdz--split :is(.pdz-head__item, .pdz-cta, .pdz-size, .pdz-desc, .pdz-color) { font-size: 10px; }
+/* Version `split` */
 .pdz-title { display: none; }
 @media (min-width: 768px) {
-  .pdz--split .pdz-buy { right: 16px; width: 25%; padding: 0; }
-  .pdz--split .pdz-buy__name { white-space: nowrap; }
-
-  /* Passage en 100 % : 1. nom et prix, description, coloris s'effacent l'un après l'autre, sans bouger ;
-     2. nom et prix arrivent par le bas de l'écran. Au retour : 1. ils repartent ; 2. les infos reviennent dans le même ordre. */
-  .pdz--split .pdz-buy__head, .pdz--split .pdz-main--zoomed .pdz-buy__head { padding-bottom: 4px; }
+  /* Passage en 100 % : 1. nom, description, coloris s'effacent l'un après l'autre, sans bouger ;
+     2. le nom arrive par le bas de l'écran. Au retour : 1. il repart ; 2. les infos reviennent dans le même ordre. */
+  .pdz--split .pdz-buy__head, .pdz--split .pdz-main--zoomed .pdz-buy__head { padding-bottom: 2px; }
   .pdz--split .pdz-main--zoomed .pdz-fold--details { grid-template-rows: 1fr; }
   .pdz--split .pdz-buy--live .pdz-fold--details > div, .pdz--split .pdz-main--zoomed .pdz-buy--live .pdz-fold--details > div { visibility: inherit; opacity: 1; transition: none; }
   .pdz--split .pdz-buy--ink .pdz-buy__head, .pdz--split .pdz-desc, .pdz--split .pdz-color { transition: opacity .3s calc(.4s + var(--step) * .1s), visibility 0s calc(.4s + var(--step) * .1s); }
@@ -103,25 +103,10 @@ button.pdz-head__item { cursor: pointer; }
   .pdz--split .pdz-color { --step: 2; }
   .pdz--split .pdz-main--zoomed :is(.pdz-buy--ink .pdz-buy__head, .pdz-desc, .pdz-color) { opacity: 0; visibility: hidden; transition: opacity .2s calc(var(--step) * .1s), visibility 0s calc(.2s + var(--step) * .1s); }
 
-  .pdz-title { position: fixed; z-index: 1; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 32px; pointer-events: none; white-space: nowrap; }
+  .pdz-title { position: fixed; z-index: 1; left: 16px; bottom: 16px; display: block; pointer-events: none; white-space: nowrap; }
   .pdz-title__name { font-size: 28px; line-height: 32px; font-weight: 800; text-transform: uppercase; }
   .pdz-title p { opacity: 0; transform: translateY(48px); transition: opacity .2s, transform .3s cubic-bezier(.6,0,.8,.4); }
   .pdz-main--zoomed .pdz-title p { opacity: 1; transform: none; transition: opacity .5s .4s, transform .6s .4s cubic-bezier(.2,.7,.2,1); }
-  .pdz-main--zoomed .pdz-title p + p { transition-delay: .5s; }
-}
-
-/* Petits écrans : la colonne de droite est trop étroite pour deux boutons côte à côte. */
-@media (min-width: 768px) and (max-width: 1399px) {
-  .pdz:not(.pdz--split) .pdz-buy__actions { grid-template-columns: 1fr; }
-  .pdz:not(.pdz--split) .pdz-buy__head { flex-wrap: wrap; gap: 0 16px; }
-  .pdz:not(.pdz--split) .pdz-buy__name { font-size: 16px; line-height: 20px; }
-  .pdz:not(.pdz--split) .pdz-color__list i { width: 48px; height: 64px; }
-}
-@media (min-width: 768px) and (max-width: 1279px) {
-  .pdz--split .pdz-buy__actions { grid-template-columns: 1fr; }
-  .pdz--split .pdz-buy__head { flex-wrap: wrap; gap: 0 16px; }
-  .pdz--split .pdz-buy__name { font-size: 16px; line-height: 20px; }
-  .pdz--split .pdz-color__list i { width: 48px; height: 64px; }
 }
 
 /* Mobile : visuels déjà à 100 %, buybox réduite, détails sous le premier visuel. */
@@ -131,10 +116,11 @@ button.pdz-head__item { cursor: pointer; }
   .pdz-head__side { gap: 32px; }
   .pdz-head__logo { width: 148px; height: auto; margin-top: 0; }
   /* Fond blanc : la description défile dans la page et passerait sinon sous le nom du produit. */
-  .pdz-bar { display: block; position: fixed; z-index: 1; left: 0; right: 0; bottom: 0; height: calc(120px + env(safe-area-inset-bottom)); background: #fff; }
-  .pdz-gallery { width: 100%; padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+  .pdz-bar { display: block; position: fixed; z-index: 1; left: 0; right: 0; bottom: 0; height: calc(168px + env(safe-area-inset-bottom)); background: #fff; }
+  .pdz-gallery { width: 100%; padding-bottom: calc(168px + env(safe-area-inset-bottom)); }
   .pdz-inline { display: block; padding: 24px 16px 0; }
-  .pdz-buy { bottom: calc(16px + env(safe-area-inset-bottom)); width: 100%; }
+  .pdz-inline .pdz-color { border-bottom: 1px solid #f2f2f2; margin-bottom: 24px; }
+  .pdz-buy { left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: auto; }
   .pdz-buy__head { padding-bottom: 16px; }
   .pdz-fold--details { display: none; }
 }

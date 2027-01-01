@@ -2,14 +2,15 @@ import { ProductZoom } from "./ProductZoom";
 import { FixedHeader } from "./FixedHeader";
 import "./pdp-50-50.css";
 
-// PDP de test d'après la maquette Figma (IM — Design System, 4058:1309 et 4058:1372).
-// Visuels à 50 %, buybox à 25 % en bas à droite ; au clic sur un visuel : visuels à 100 % et buybox réduite.
+// PDP de test d'après la maquette Figma (IM — Design System, 4058:1309 ; menu de tailles 4068:1691).
+// Visuels à 50 %, buybox de 448px en bas à droite ; au clic sur un visuel : visuels à 100 % et buybox réduite.
 const product = {
   name: "Sweatshirt Moby",
   price: "350€",
   description: "vinyl print cotton sweatshirt",
   color: "Black",
   sizes: ["32", "34", "36", "38", "40", "42", "44"],
+  soldOut: ["44"], // Exemple, pour montrer l'état épuisé du Design System.
   visuals: [
     { src: "/pdp-50-50/vinyle-look.webp", alt: "full look" },
     { src: "/pdp-50-50/vinyle-face.webp", alt: "front" },
@@ -18,7 +19,7 @@ const product = {
   ],
 };
 
-/** `split` : en 100 %, nom et prix passent en bas à gauche, seuls les CTA restent à droite (maquettes 4065:1422 et 4065:1444). */
+/** `split` : en 100 %, le nom passe en bas à gauche, seuls le menu de tailles et le CTA restent à droite (maquette 4065:1444). */
 export function ProductPage({ split = false }: { split?: boolean }) {
   return (
     <div className={split ? "pdz pdz--split" : "pdz"}>

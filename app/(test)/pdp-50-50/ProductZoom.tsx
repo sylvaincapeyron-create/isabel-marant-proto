@@ -10,6 +10,7 @@ type Product = {
   description: string;
   color: string;
   sizes: string[];
+  soldOut: string[];
   visuals: { src: string; alt: string }[];
   split: boolean;
 };
@@ -30,7 +31,7 @@ function Details({ description, color }: Pick<Product, "description" | "color">)
 }
 
 /** Galerie à 50 % + buybox complète ; au clic sur un visuel, galerie à 100 % + buybox réduite (et inversement). */
-export function ProductZoom({ name, price, description, color, sizes, visuals, split }: Product) {
+export function ProductZoom({ name, price, description, color, sizes, soldOut, visuals, split }: Product) {
   const gallery = useRef<HTMLDivElement>(null);
   const cursors = useRef<(HTMLDivElement | null)[]>([]);
   const animation = useRef<Animation | null>(null);
@@ -45,15 +46,19 @@ export function ProductZoom({ name, price, description, color, sizes, visuals, s
     const el = gallery.current;
     // Sur mobile, les visuels occupent déjà toute la largeur.
     if (!el || window.matchMedia("(max-width: 767px)").matches) return;
-    const before = el.getBoundingClientRect();
+    // Visuel de référence : celui qui est sous `y` (l'espace de 4px entre visuels, lui, ne change pas d'échelle).
+    const items = [...el.querySelectorAll<HTMLElement>(".pdz-visual")];
+    const target = items.find((v) => v.getBoundingClientRect().bottom > y) ?? items[items.length - 1];
+    const before = target.getBoundingClientRect();
     animation.current?.cancel();
     flushSync(() => { setZoomed((z) => !z); setOpen(false); });
-    const after = el.getBoundingClientRect();
+    const after = target.getBoundingClientRect();
     const ratio = after.width / before.width;
     window.scrollTo({ top: window.scrollY + after.top + (y - before.top) * ratio - y, behavior: "instant" });
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // La mise en page est déjà finale : on n'anime qu'un transform, depuis l'ancienne taille et l'ancienne position.
-    const shift = before.top - el.getBoundingClientRect().top;
+    const top = el.getBoundingClientRect().top;
+    const shift = before.top - top - (target.getBoundingClientRect().top - top) / ratio;
     animation.current = el.animate(
       [{ transform: `translateY(${shift}px) scale(${1 / ratio})` }, { transform: "none" }],
       { duration: 700, easing: "cubic-bezier(.7,0,.2,1)" },
@@ -100,7 +105,7 @@ export function ProductZoom({ name, price, description, color, sizes, visuals, s
       </div>
 
       <div className="pdz-bar" aria-hidden />
-      {/* Nom et prix en deux couches (noir ou blanc selon le visuel), puis le bloc actif. Toutes ont la même structure. */}
+      {/* Nom en deux couches (noir ou blanc selon le visuel), puis le bloc actif. Toutes ont la même structure. */}
       {[...INK, 0].map((layer) => {
         const live = layer === 0;
         const Title = live ? "h1" : "p";
@@ -109,40 +114,42 @@ export function ProductZoom({ name, price, description, color, sizes, visuals, s
             aria-label={live ? name : undefined} aria-hidden={!live} inert={!live}>
             <div className="pdz-buy__head">
               <Title className="pdz-buy__name">{name}</Title>
-              <p className="pdz-buy__price">{price}</p>
             </div>
             <div className="pdz-fold pdz-fold--details">
               <div><Details description={description} color={color} /></div>
             </div>
-            <div id={live ? "pdz-sizes" : undefined} className={open ? "pdz-fold pdz-fold--sizes pdz-fold--open" : "pdz-fold pdz-fold--sizes"}>
-              <div>
-                <div className="pdz-sizes">
-                  {sizes.map((s) => (
-                    <button key={s} type="button" className="pdz-size" aria-pressed={size === s} onClick={() => { setSize(s); setOpen(false); }}>{s}</button>
-                  ))}
+            {/* Menu de tailles : s'ouvre vers le haut, la buybox étant ancrée en bas. */}
+            <div className={open ? "pdz-drop pdz-drop--open" : "pdz-drop"}>
+              <button type="button" className="pdz-drop__toggle" aria-expanded={open} aria-controls="pdz-sizes" onClick={() => setOpen(!open)}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/pdp-50-50/chevron.svg" alt="" width={12} height={12} />
+                <span>{open ? "Select size" : size ? `Size ${size}` : "Size"}</span>
+              </button>
+              <span className="pdz-drop__guide">Size guide</span>
+              <div id={live ? "pdz-sizes" : undefined} className={open ? "pdz-fold pdz-fold--open" : "pdz-fold"}>
+                <div>
+                  <div className="pdz-sizes">
+                    {sizes.map((s) => (
+                      <button key={s} type="button" className="pdz-size" disabled={soldOut.includes(s)} aria-pressed={size === s}
+                        onClick={() => { setSize(s); setOpen(false); }}>{s}</button>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
-            <div className="pdz-buy__actions">
-              <button type="button" className="pdz-cta" aria-expanded={open} aria-controls="pdz-sizes" onClick={() => setOpen(!open)}>
-                <span>{size ? `Size ${size}` : "Select size"}</span>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/pdp-50-50/chevron.svg" alt="" width={12} height={12} />
-              </button>
-              {/* Sans taille choisie, le CTA ouvre le choix de taille. */}
-              <button type="button" className="pdz-cta pdz-cta--primary" onClick={() => (size ? setAdded(true) : setOpen(true))}>
-                <span aria-live="polite">{added ? "Added" : "Add to cart"}</span>
-              </button>
-            </div>
+            {/* Sans taille choisie, le CTA ouvre le choix de taille. */}
+            <button type="button" className="pdz-cta" onClick={() => (size ? setAdded(true) : setOpen(true))}>
+              <span aria-live="polite">{added ? "Added" : "Add to cart"}</span>
+              <span>{price}</span>
+            </button>
           </section>
         );
       })}
 
-      {/* Version `split` : nom et prix en grand, en bas à gauche, affichés seulement en 100 %. */}
+      {/* Version `split` : nom en grand, en bas à gauche, affichés seulement en 100 %. */}
       {split && INK.map((layer) => (
         <div key={layer} className={`pdz-title pdz-ink pdz-ink--${layer}`} aria-hidden>
           <p className="pdz-title__name">{name}</p>
-          <p>{price}</p>
         </div>
       ))}
 
