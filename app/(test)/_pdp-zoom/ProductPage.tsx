@@ -25,11 +25,12 @@ function Icon({ name }: { name: string }) {
   return <img src={`/pdp-zoom/${name}.svg`} alt="" width={12} height={12} />;
 }
 
-/** `images` : largeur des visuels par défaut, en % de l'écran. La buybox fait toujours 25 %. */
-export function ProductPage({ images }: { images: 50 | 75 }) {
+/** `images` : largeur des visuels par défaut, en % de l'écran. La buybox fait toujours 25 %.
+    `centered` : buybox à mi-hauteur en haut de page, elle descend en bas dès qu'on scrolle. */
+export function ProductPage({ images, centered }: { images: 50 | 75; centered?: boolean }) {
   return (
     <div className="pdz" style={{ "--images": `${images}%` } as CSSProperties}>
-      <ProductZoom {...product} />
+      <ProductZoom {...product} centered={centered} />
       <FixedHeader
         menu={<NavPanel buttonClassName="pdz-head__item"><Icon name="burger" /><span>Menu</span></NavPanel>}
         menuCopy={<span className="pdz-head__item"><Icon name="burger" /><span>Menu</span></span>}

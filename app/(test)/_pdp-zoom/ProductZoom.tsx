@@ -11,6 +11,7 @@ type Product = {
   color: string;
   sizes: string[];
   visuals: { src: string; alt: string }[];
+  centered?: boolean;
 };
 
 const INK = [1, 2, 3];
@@ -29,11 +30,12 @@ function Details({ description, color }: Pick<Product, "description" | "color">)
 }
 
 /** Galerie à 50 ou 75 % + buybox complète ; au clic sur un visuel, galerie à 100 % + buybox réduite (et inversement). */
-export function ProductZoom({ name, price, description, color, sizes, visuals }: Product) {
+export function ProductZoom({ name, price, description, color, sizes, visuals, centered = false }: Product) {
   const gallery = useRef<HTMLDivElement>(null);
   const cursors = useRef<(HTMLDivElement | null)[]>([]);
   const animation = useRef<Animation | null>(null);
   const [zoomed, setZoomed] = useState(false);
+  const [atTop, setAtTop] = useState(true);
   const [hover, setHover] = useState(false);
   const [open, setOpen] = useState(false);
   const [size, setSize] = useState<string | null>(null);
@@ -76,6 +78,14 @@ export function ProductZoom({ name, price, description, color, sizes, visuals }:
     return () => clearTimeout(t);
   }, [added]);
 
+  useEffect(() => {
+    if (!centered) return;
+    const onScroll = () => setAtTop(window.scrollY <= 0);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [centered]);
+
   const moveCursor = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     cursors.current.forEach((c) => { if (c) c.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`; });
@@ -83,7 +93,7 @@ export function ProductZoom({ name, price, description, color, sizes, visuals }:
   };
 
   return (
-    <main className={zoomed ? "pdz-main pdz-main--zoomed" : "pdz-main"}>
+    <main className={`pdz-main${zoomed ? " pdz-main--zoomed" : ""}${centered && atTop && !zoomed ? " pdz-main--centered" : ""}${open ? " pdz-main--open" : ""}`}>
       <div ref={gallery} className="pdz-gallery" onPointerMove={moveCursor} onPointerLeave={() => setHover(false)}>
         {visuals.map((v, i) => (
           <Fragment key={v.src}>

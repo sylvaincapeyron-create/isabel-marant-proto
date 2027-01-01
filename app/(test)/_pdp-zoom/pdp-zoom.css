@@ -32,7 +32,12 @@ button.pdz-head__item { cursor: pointer; }
 .pdz-inline, .pdz-bar { display: none; }
 
 /* Buybox en bas de l'écran, sur 25 % de la largeur, marge intérieure de 16px. */
-.pdz-buy { position: fixed; z-index: 1; right: 0; bottom: 16px; width: 25%; padding: 0 16px; pointer-events: none; }
+.pdz-buy { position: fixed; z-index: 1; right: 0; bottom: 16px; width: 25%; padding: 0 16px; pointer-events: none; transition: transform .6s cubic-bezier(.2,.7,.2,1), translate .3s cubic-bezier(.2,.7,.2,1); }
+/* Version centrée : à mi-hauteur tant qu'on est en haut de page. Tailles ouvertes : remontée d'une demi-rangée pour que les boutons ne bougent pas. */
+@media (min-width: 768px) {
+  .pdz-main--centered .pdz-buy { transform: translateY(calc(50% + 16px - 50vh)); }
+  .pdz-main--centered.pdz-main--open .pdz-buy { translate: 0 -24.5px; }
+}
 .pdz-buy__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 4px; transition: padding-bottom var(--t); }
 .pdz-main--zoomed .pdz-buy__head { padding-bottom: 16px; }
 .pdz-buy__name { font-family: inherit; font-size: 20px; line-height: 24px; font-weight: 800; font-stretch: 125%; letter-spacing: 0; text-transform: uppercase; }
