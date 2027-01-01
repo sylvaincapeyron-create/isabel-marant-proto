@@ -16,9 +16,7 @@
 .pdz-ink--3 { mix-blend-mode: color-dodge; --ink: #808080; --ink-invert: .5; }
 
 /* Header */
-.pdz-head { position: fixed; top: 0; left: 0; right: 0; z-index: 2; padding: 16px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
-.pdz-head--hidden { transform: translateY(-100%); }
-.pdz:has(.pdz-head :focus-visible) .pdz-head { transform: none; }
+.pdz-head { position: fixed; top: 0; left: 0; right: 0; z-index: 2; padding: 16px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
 .pdz-head img { filter: invert(var(--ink-invert)); }
 .pdz-head__side { display: flex; gap: 16px; flex: 1 0 0; }
 .pdz-head__side--right { justify-content: flex-end; }

@@ -1,6 +1,6 @@
 import { NavPanel } from "@/components/NavPanel";
 import { ProductZoom } from "./ProductZoom";
-import { ScrollHeader } from "./ScrollHeader";
+import { FixedHeader } from "./FixedHeader";
 import "./pdp-zoom.css";
 
 export const metadata = { title: "PDP 50/50 + zoom (test)" };
@@ -30,7 +30,7 @@ export default function ProductZoomPage() {
   return (
     <div className="pdz">
       <ProductZoom {...product} />
-      <ScrollHeader
+      <FixedHeader
         menu={<NavPanel buttonClassName="pdz-head__item"><Icon name="burger" /><span>Menu</span></NavPanel>}
         menuCopy={<span className="pdz-head__item"><Icon name="burger" /><span>Menu</span></span>}
       >
@@ -43,7 +43,7 @@ export default function ProductZoomPage() {
             <span className="pdz-head__item"><span>Cart</span><Icon name="cart" /></span>
           </div>
         </>
-      </ScrollHeader>
+      </FixedHeader>
     </div>
   );
 }
