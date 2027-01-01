@@ -3,7 +3,7 @@ import { FixedHeader } from "./FixedHeader";
 import "./pdp-50-50.css";
 
 // PDP de test d'après la maquette Figma (IM — Design System, 4058:1309 ; menu de tailles 4068:1691).
-// Visuels à 50 %, buybox de 448px en bas à droite ; au clic sur un visuel : visuels à 100 % et buybox réduite.
+// Visuels à 50 %, buybox à 31,1 % (448px en 1440) en bas à droite ; au clic sur un visuel : visuels à 100 % et buybox réduite.
 const product = {
   name: "Sweatshirt Moby",
   price: "350€",

@@ -32,8 +32,8 @@ button.pdz-head__item { cursor: pointer; }
 .pdz-visual { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: 0; background: #f3f3f3; }
 .pdz-inline, .pdz-bar { display: none; }
 
-/* Buybox en bas à droite : 448px, ou la moitié droite moins ses marges sur un petit écran. */
-.pdz-buy { position: fixed; z-index: 1; right: 16px; bottom: 16px; width: min(448px, calc(50% - 32px)); pointer-events: none; }
+/* Buybox en bas à droite, largeur proportionnelle à l'écran : 448px pour 1440 dans la maquette, soit 31,1 %. */
+.pdz-buy { position: fixed; z-index: 1; right: 16px; bottom: 16px; width: calc(100% * 448 / 1440); pointer-events: none; }
 .pdz-buy__head { padding-bottom: 2px; transition: padding-bottom var(--t); }
 .pdz-main--zoomed .pdz-buy__head { padding-bottom: 16px; }
 .pdz-buy__name { font-family: inherit; font-size: 20px; line-height: 24px; font-weight: 800; font-stretch: 125%; letter-spacing: 0; text-transform: uppercase; }
@@ -54,9 +54,11 @@ button.pdz-head__item { cursor: pointer; }
 .pdz-desc { padding-bottom: 32px; }
 /* Bordures dessinées à l'intérieur, comme dans la maquette : 16px de marge = 1px de bordure + 15px. */
 .pdz-color { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; padding: 15px 15px 16px; border: 1px solid #f2f2f2; border-bottom: 0; }
+.pdz-color p { flex: none; }
 .pdz-color span { color: #999; }
-.pdz-color__list { display: flex; }
-.pdz-color__list i { width: 60px; height: 80px; background: #f3f3f3; }
+/* 60 × 80 au plus ; les vignettes rétrécissent si la buybox est étroite. */
+.pdz-color__list { display: flex; flex: 0 1 180px; }
+.pdz-color__list i { flex: 1; aspect-ratio: 3 / 4; background: #f3f3f3; }
 
 .pdz-drop { position: relative; border: 1px solid #000; background: #fff; }
 .pdz-buy--live :is(.pdz-drop, .pdz-cta) { pointer-events: auto; }
