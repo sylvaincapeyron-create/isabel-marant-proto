@@ -1,10 +1,9 @@
 /* PDP de test. Titres et UI en propriétés longues : la minification casse « font » + « font-stretch ».
    Aktiv Grotesk Extended non fournie : repli provisoire sur Archivo élargie (libre). */
 @font-face { font-family: "Archivo PDP"; src: url("/fonts/Archivo-Variable.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-@font-face { font-family: "Inter PDP"; src: url("/fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
-.pdt { position: relative; background: #fff; color: #000; font: 500 12px/16px "Inter PDP", "Helvetica Neue", Arial, sans-serif; }
-.pdt-head__item, .pdt-cta, .pdt-size { font-family: "Aktiv Grotesk Extended", "Archivo PDP", Arial, sans-serif; font-size: 11px; line-height: 16px; font-weight: 500; font-stretch: 125%; text-transform: uppercase; color: inherit; }
+.pdt { position: relative; background: #fff; color: #000; font-family: "Aktiv Grotesk Extended", "Archivo PDP", Arial, sans-serif; font-size: 14px; line-height: 20px; font-weight: 400; font-stretch: 125%; }
+.pdt-head__item, .pdt-cta, .pdt-size { font-family: "Aktiv Grotesk Extended", "Archivo PDP", Arial, sans-serif; font-size: 11px; line-height: 16px; font-weight: 600; font-stretch: 125%; letter-spacing: .4px; text-transform: uppercase; color: inherit; }
 
 /* Texte sans fond, noir sur visuel clair et blanc sur visuel foncé, sans teinte même sur un produit coloré.
    Trois copies superposées : 1. désature le visuel sous les lettres, 2. l'inverse, 3. pousse le contraste.
@@ -30,18 +29,22 @@ button.pdt-head__item { cursor: pointer; }
 .pdt-gallery { display: grid; grid-template-columns: 1fr 1fr; }
 .pdt-visual { position: relative; aspect-ratio: 3 / 4; background: #f5f5f5; container-type: inline-size; }
 .pdt-visual__frame { position: absolute; inset: 0; }
-/* Packshot centré ; remonté sur les écrans peu hauts pour ne pas passer sous le bloc fixe (132px). */
+/* Packshot centré dans l'espace visible au-dessus du bloc fixe (194px). */
 .pdt-visual--packshot { background: #fff; }
-.pdt-visual--packshot .pdt-visual__frame { inset: auto; left: 50%; top: min(50%, calc(100svh - 148px - 30.4cqw)); width: 45.56cqw; height: 60.7cqw; transform: translate(-50%, -50%); }
+.pdt-visual--packshot .pdt-visual__frame { inset: auto; left: 50%; top: calc((min(133.33cqw, 100svh) - 194px) / 2); height: min(66.67cqw, 100svh - 226px); aspect-ratio: 3 / 4; transform: translate(-50%, -50%); }
 
 /* Bloc fixe sans fond, superposé à la galerie : textes et CTA partagent la même cellule et sont collés séparément. */
-.pdt-buy { position: absolute; inset: 0 0 0 50%; display: grid; align-items: end; pointer-events: none; --pdt-bottom: 16px; }
+.pdt-buy { position: absolute; inset: 0 0 0 50%; display: grid; align-items: end; pointer-events: none; --pdt-side: 32px; --pdt-bottom: 32px; }
 .pdt-buy > * { grid-area: 1 / 1; min-width: 0; }
-.pdt-buy__info { position: sticky; bottom: calc(48px + var(--pdt-bottom)); margin-bottom: calc(48px + var(--pdt-bottom)); padding: 0 16px; }
-.pdt-buy__name { margin: 0; font-family: "Aktiv Grotesk Extended", "Archivo PDP", Arial, sans-serif; font-size: 16px; line-height: 20px; font-weight: 800; font-stretch: 125%; text-transform: uppercase; }
-.pdt-buy__desc { margin: 0; padding-bottom: 16px; }
-.pdt-buy__actions { position: sticky; bottom: 0; padding: 0 16px var(--pdt-bottom); pointer-events: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.pdt-cta { height: 48px; padding: 0 16px; border: 1px solid #000; border-radius: 0; background: #fff; cursor: pointer; }
+.pdt-buy__info { position: sticky; bottom: calc(48px + var(--pdt-bottom)); margin-bottom: calc(48px + var(--pdt-bottom)); padding: 0 var(--pdt-side); }
+.pdt-buy__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 2px; }
+.pdt-buy__price { margin: 0; flex: none; }
+.pdt-buy__name { margin: 0; font-family: "Aktiv Grotesk Extended", "Archivo PDP", Arial, sans-serif; font-size: 24px; line-height: 28px; font-weight: 800; font-stretch: 125%; text-transform: uppercase; }
+.pdt-buy__desc { margin: 0; padding-bottom: 32px; }
+.pdt-buy__actions { position: sticky; bottom: 0; padding: 0 var(--pdt-side) var(--pdt-bottom); pointer-events: auto; display: grid; grid-template-columns: 1fr 1fr; }
+.pdt-cta { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 16px; border: 1px solid #000; border-radius: 0; background: #fff; cursor: pointer; }
+.pdt-cta__chevron { display: block; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.pdt-cta[aria-expanded="true"] .pdt-cta__chevron { transform: rotate(-90deg); }
 .pdt-cta--primary { background: #000; color: #fff; }
 
 .pdt-sizes { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s cubic-bezier(.2,.7,.2,1); }
@@ -53,7 +56,7 @@ button.pdt-head__item { cursor: pointer; }
 @media (hover: hover) { .pdt-size:not([aria-pressed="true"]):hover { text-decoration: underline; text-underline-offset: 4px; } }
 .pdt button:focus-visible { outline: 2px solid #000; outline-offset: -4px; }
 .pdt button.pdt-head__item:focus-visible, .pdt button.pdt-cta--primary:focus-visible, .pdt button.pdt-size:focus-visible { outline-color: #fff; }
-@media (prefers-reduced-motion: reduce) { .pdt-sizes, .pdt-head { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pdt-sizes, .pdt-head, .pdt-cta__chevron { transition: none; } }
 
 /* Mobile : une colonne de visuels, bloc fixe sur toute la largeur. */
 @media (max-width: 767px) {
@@ -62,6 +65,7 @@ button.pdt-head__item { cursor: pointer; }
   .pdt-head__side { gap: 32px; }
   .pdt-head__logo { width: 148px; height: auto; margin-top: 0; }
   .pdt-gallery { grid-template-columns: 1fr; }
-  .pdt-visual--packshot .pdt-visual__frame { top: 50%; }
-  .pdt-buy { left: 0; --pdt-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .pdt-buy__name { font-size: 20px; line-height: 24px; }
+  .pdt-visual--packshot .pdt-visual__frame { top: 50%; height: 66.67cqw; }
+  .pdt-buy { left: 0; --pdt-side: 16px; --pdt-bottom: calc(16px + env(safe-area-inset-bottom)); }
 }

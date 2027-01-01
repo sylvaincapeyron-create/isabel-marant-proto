@@ -10,7 +10,8 @@ export const metadata = { title: "PDP (test)" };
 // les visuels défilent, le bloc nom / description / taille / CTA reste affiché en bas.
 const product = {
   name: "Manteau Cardine",
-  description: "Manteau en tissu technique et fausse fourrure",
+  price: "1 090€",
+  description: "technical fabric and faux fur coat",
   sizes: ["34", "36", "38", "40", "42"],
 };
 

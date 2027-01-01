@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-/** Nom, description, taille et CTA : bloc collé en bas de l'écran pendant tout le défilement des visuels. */
-export function BuyPanel({ name, description, sizes }: { name: string; description: string; sizes: string[] }) {
+/** Nom, prix, description, taille et CTA : bloc collé en bas de l'écran pendant tout le défilement des visuels. */
+export function BuyPanel({ name, price, description, sizes }: { name: string; price: string; description: string; sizes: string[] }) {
   const [open, setOpen] = useState(false);
   const [size, setSize] = useState<string | null>(null);
   const [added, setAdded] = useState(false);
@@ -29,7 +29,10 @@ export function BuyPanel({ name, description, sizes }: { name: string; descripti
         const Title = live ? "h1" : "p";
         return (
           <div key={layer} className={`pdt-buy__info pdt-ink pdt-ink--${layer}`} aria-hidden={!live} inert={!live}>
-            <Title className="pdt-buy__name">{name}</Title>
+            <div className="pdt-buy__head">
+              <Title className="pdt-buy__name">{name}</Title>
+              <p className="pdt-buy__price">{price}</p>
+            </div>
             <p className="pdt-buy__desc">{description}</p>
             <div id={live ? "pdt-sizes" : undefined} className={open ? "pdt-sizes pdt-sizes--open" : "pdt-sizes"} inert={!open}>
               <div className="pdt-sizes__clip">
@@ -49,10 +52,12 @@ export function BuyPanel({ name, description, sizes }: { name: string; descripti
       <div className="pdt-buy__actions">
         <button type="button" className="pdt-cta" aria-expanded={open} aria-controls="pdt-sizes" onClick={() => setOpen(!open)}>
           {size ? `Size ${size}` : "Select size"}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/pdp-test/chevron.svg" alt="" width={12} height={12} className="pdt-cta__chevron" />
         </button>
         {/* Sans taille choisie, le CTA ouvre le choix de taille. */}
         <button type="button" className="pdt-cta pdt-cta--primary" onClick={() => (size ? setAdded(true) : setOpen(true))}>
-          <span aria-live="polite">{added ? "Added" : "Add to bag"}</span>
+          <span aria-live="polite">{added ? "Added" : "Add to cart"}</span>
         </button>
       </div>
     </section>
