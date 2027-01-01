@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Fragment, useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { flushSync } from "react-dom";
 import type { TestProduct } from "./products";
+import { Thumbnails } from "./Thumbnails";
 
 type Product = TestProduct & { split: boolean };
 
@@ -144,6 +145,8 @@ export function ProductZoom({ name, price, description, color, sizes, soldOut, v
           <p className="pdz-title__name">{name}</p>
         </div>
       ))}
+
+      <Thumbnails gallery={gallery} visuals={visuals} />
 
       {/* Curseur : carré noir, « + » (agrandir) ou « − » (réduire). */}
       <div ref={cursor} aria-hidden className={hover ? "pdz-cursor pdz-cursor--on" : "pdz-cursor"} />

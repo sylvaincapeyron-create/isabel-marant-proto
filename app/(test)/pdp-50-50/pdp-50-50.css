@@ -78,6 +78,14 @@ button.pdz-head__item { cursor: pointer; }
 .pdz button:focus-visible { outline: 2px solid #000; outline-offset: -4px; }
 .pdz button.pdz-cta:focus-visible, .pdz button.pdz-head__item:focus-visible { outline-color: #fff; }
 
+/* Miniatures : 64px de large, 3:4, à 16px du bas et de la gauche. Visuel en cours : net et cerclé de noir ; les autres voilés de blanc. */
+.pdz-thumbs { position: fixed; z-index: 1; left: 16px; bottom: 16px; width: 64px; display: flex; flex-direction: column; gap: 4px; }
+.pdz-thumbs button { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: 0; background: #fff; cursor: pointer; }
+.pdz-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .5; transition: opacity .3s; }
+.pdz-thumbs button::after { content: ""; position: absolute; inset: 0; border: 1px solid #000; opacity: 0; transition: opacity .3s; }
+.pdz-thumbs [aria-current="true"] img, .pdz-thumbs [aria-current="true"]::after { opacity: 1; }
+@media (hover: hover) { .pdz-thumbs button:hover img { opacity: 1; } }
+
 /* Curseur : carré noir de 48px (signe blanc de 16px + 16px de marge intérieure), centré sur le pointeur. */
 .pdz-cursor { display: none; position: fixed; z-index: 1; top: -24px; left: -24px; width: 48px; height: 48px; background: #000; pointer-events: none; }
 .pdz-cursor::before, .pdz-cursor::after { content: ""; position: absolute; left: 16px; top: 23px; width: 16px; height: 2px; background: #fff; }
@@ -105,7 +113,8 @@ button.pdz-head__item { cursor: pointer; }
   .pdz--split .pdz-color { --step: 2; }
   .pdz--split .pdz-main--zoomed :is(.pdz-buy--ink .pdz-buy__head, .pdz-desc, .pdz-color) { opacity: 0; visibility: hidden; transition: opacity .2s calc(var(--step) * .1s), visibility 0s calc(.2s + var(--step) * .1s); }
 
-  .pdz-title { position: fixed; z-index: 1; left: 16px; bottom: 16px; display: block; pointer-events: none; white-space: nowrap; }
+  /* À droite des miniatures (16 + 64 + 16). */
+  .pdz-title { position: fixed; z-index: 1; left: 96px; bottom: 16px; display: block; pointer-events: none; white-space: nowrap; }
   .pdz-title__name { font-size: 28px; line-height: 32px; font-weight: 800; text-transform: uppercase; }
   .pdz-title p { opacity: 0; transform: translateY(48px); transition: opacity .2s, transform .3s cubic-bezier(.6,0,.8,.4); }
   .pdz-main--zoomed .pdz-title p { opacity: 1; transform: none; transition: opacity .5s .4s, transform .6s .4s cubic-bezier(.2,.7,.2,1); }
@@ -119,6 +128,8 @@ button.pdz-head__item { cursor: pointer; }
   .pdz-head__logo { width: 148px; height: auto; margin-top: 0; }
   /* Fond blanc : la description défile dans la page et passerait sinon sous le nom du produit. */
   .pdz-bar { display: block; position: fixed; z-index: 1; left: 0; right: 0; bottom: 0; height: calc(168px + env(safe-area-inset-bottom)); background: #fff; }
+  /* La buybox occupe déjà le bas de l'écran. */
+  .pdz-thumbs { display: none; }
   .pdz-gallery { width: 100%; padding-bottom: calc(168px + env(safe-area-inset-bottom)); }
   .pdz-inline { display: block; padding: 24px 16px 0; }
   .pdz-inline .pdz-color { border-bottom: 1px solid #f2f2f2; margin-bottom: 24px; }

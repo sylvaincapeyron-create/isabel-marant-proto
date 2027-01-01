@@ -5,11 +5,11 @@ export type TestProduct = {
   color: string;
   sizes: string[];
   soldOut: string[];
-  visuals: { src: string; alt: string }[];
+  visuals: { src: string; thumb: string; alt: string }[];
 };
 
 const visuals = (prefix: string, views: Record<string, string>) =>
-  Object.entries(views).map(([file, alt]) => ({ src: `/pdp-50-50/${prefix}-${file}.webp`, alt }));
+  Object.entries(views).map(([file, alt]) => ({ src: `/pdp-50-50/${prefix}-${file}.webp`, thumb: `/pdp-50-50/mini/${prefix}-${file}.webp`, alt }));
 
 export const sweatshirt: TestProduct = {
   name: "Sweatshirt Moby",
