@@ -14,7 +14,7 @@
 .pdt-ink--3 { mix-blend-mode: color-dodge; --ink: #808080; --ink-invert: .5; }
 
 /* Header fixe sans fond, couleurs inversées selon le visuel (comme le bloc produit). */
-.pdt-head { transition: transform .3s cubic-bezier(.2,.7,.2,1); position: fixed; top: 0; left: 0; right: 0; z-index: 2; max-width: 1440px; margin: 0 auto; padding: 16px; display: flex; justify-content: space-between; align-items: flex-start; }
+.pdt-head { transition: transform .3s cubic-bezier(.2,.7,.2,1); position: fixed; top: 0; left: 0; right: 0; z-index: 2; padding: 16px; display: flex; justify-content: space-between; align-items: flex-start; }
 .pdt-head--hidden { transform: translateY(-100%); }
 .pdt:has(.pdt-head :focus-visible) .pdt-head { transform: none; }
 .pdt-head img { filter: invert(var(--ink-invert)); }
@@ -25,7 +25,7 @@ button.pdt-head__item { cursor: pointer; }
 .pdt-head__item img { display: block; }
 .pdt-head__logo { display: block; margin-top: 16px; }
 
-.pdt-main { position: relative; max-width: 1440px; margin: 0 auto; }
+.pdt-main { position: relative; }
 .pdt-gallery { display: grid; grid-template-columns: 1fr 1fr; }
 .pdt-visual { position: relative; aspect-ratio: 3 / 4; background: #f5f5f5; container-type: inline-size; }
 .pdt-visual__frame { position: absolute; inset: 0; }
