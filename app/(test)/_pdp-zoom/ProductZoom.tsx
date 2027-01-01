@@ -28,7 +28,7 @@ function Details({ description, color }: Pick<Product, "description" | "color">)
   );
 }
 
-/** Galerie à 66 % + buybox complète ; au clic sur un visuel, galerie à 100 % + buybox réduite (et inversement). */
+/** Galerie à 50 ou 75 % + buybox complète ; au clic sur un visuel, galerie à 100 % + buybox réduite (et inversement). */
 export function ProductZoom({ name, price, description, color, sizes, visuals }: Product) {
   const gallery = useRef<HTMLDivElement>(null);
   const cursors = useRef<(HTMLDivElement | null)[]>([]);

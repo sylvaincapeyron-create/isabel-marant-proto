@@ -1,12 +1,11 @@
+import type { CSSProperties } from "react";
 import { NavPanel } from "@/components/NavPanel";
 import { ProductZoom } from "./ProductZoom";
 import { FixedHeader } from "./FixedHeader";
 import "./pdp-zoom.css";
 
-export const metadata = { title: "PDP 66/34 + zoom (test)" };
-
-// PDP de test d'après la maquette Figma (IM — Design System, 4058:1309 et 4058:1372) :
-// visuels à 66 % (50 % dans la maquette) et buybox complète ; au clic, visuels à 100 % et buybox réduite.
+// PDP de test d'après la maquette Figma (IM — Design System, 4058:1309 et 4058:1372), partagée par /pdp-50-50 et /pdp-75-25.
+// Au clic sur un visuel : visuels à 100 % et buybox réduite.
 const product = {
   name: "Sweatshirt Moby",
   price: "350€",
@@ -26,9 +25,10 @@ function Icon({ name }: { name: string }) {
   return <img src={`/pdp-zoom/${name}.svg`} alt="" width={12} height={12} />;
 }
 
-export default function ProductZoomPage() {
+/** `images` : largeur des visuels par défaut, en % de l'écran. La buybox fait toujours 25 %. */
+export function ProductPage({ images }: { images: 50 | 75 }) {
   return (
-    <div className="pdz">
+    <div className="pdz" style={{ "--images": `${images}%` } as CSSProperties}>
       <ProductZoom {...product} />
       <FixedHeader
         menu={<NavPanel buttonClassName="pdz-head__item"><Icon name="burger" /><span>Menu</span></NavPanel>}

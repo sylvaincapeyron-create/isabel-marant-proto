@@ -1,4 +1,4 @@
-/* PDP 66/34 + zoom. Propriétés de police en version longue : la minification casse « font » + « font-stretch ».
+/* PDP 50/50 et 75/25 + zoom (--images : largeur des visuels). Propriétés de police en version longue : la minification casse « font » + « font-stretch ».
    Aktiv Grotesk Extended non fournie : repli provisoire sur Archivo élargie (libre). */
 @font-face { font-family: "Archivo PDP"; src: url("/fonts/Archivo-Variable.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 
@@ -26,13 +26,13 @@ button.pdz-head__item { cursor: pointer; }
 .pdz-head__logo { display: block; margin-top: 16px; }
 
 /* Galerie */
-.pdz-gallery { width: 66%; transform-origin: 0 0; overflow-anchor: none; }
+.pdz-gallery { width: var(--images); transform-origin: 0 0; overflow-anchor: none; }
 .pdz-main--zoomed .pdz-gallery { width: 100%; }
 .pdz-visual { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; border-radius: 0; background: #f3f3f3; }
 .pdz-inline, .pdz-bar { display: none; }
 
-/* Buybox en bas de l'écran, sur 34 % de la largeur, marge intérieure de 16px. */
-.pdz-buy { position: fixed; z-index: 1; right: 0; bottom: 16px; width: 34%; padding: 0 16px; pointer-events: none; }
+/* Buybox en bas de l'écran, sur 25 % de la largeur, marge intérieure de 16px. */
+.pdz-buy { position: fixed; z-index: 1; right: 0; bottom: 16px; width: 25%; padding: 0 16px; pointer-events: none; }
 .pdz-buy__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 4px; transition: padding-bottom var(--t); }
 .pdz-main--zoomed .pdz-buy__head { padding-bottom: 16px; }
 .pdz-buy__name { font-family: inherit; font-size: 20px; line-height: 24px; font-weight: 800; font-stretch: 125%; letter-spacing: 0; text-transform: uppercase; }
@@ -85,7 +85,7 @@ button.pdz-head__item { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .pdz *, .pdz *::after { transition: none !important; } }
 
 /* Petits écrans : la colonne de droite est trop étroite pour deux boutons côte à côte. */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 768px) and (max-width: 1399px) {
   .pdz-buy__actions { grid-template-columns: 1fr; }
   .pdz-buy__head { flex-wrap: wrap; gap: 0 16px; }
   .pdz-buy__name { font-size: 16px; line-height: 20px; }
