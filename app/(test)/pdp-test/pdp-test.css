@@ -29,9 +29,9 @@ button.pdt-head__item { cursor: pointer; }
 .pdt-gallery { display: grid; grid-template-columns: 1fr 1fr; }
 .pdt-visual { position: relative; aspect-ratio: 3 / 4; background: #f5f5f5; container-type: inline-size; }
 .pdt-visual__frame { position: absolute; inset: 0; }
-/* Packshot centré dans l'espace visible au-dessus du bloc fixe (194px). */
+/* Packshot centré dans l'espace visible au-dessus du bloc fixe (162px). */
 .pdt-visual--packshot { background: #fff; }
-.pdt-visual--packshot .pdt-visual__frame { inset: auto; left: 50%; top: calc((min(133.33cqw, 100svh) - 194px) / 2); height: min(66.67cqw, 100svh - 226px); aspect-ratio: 3 / 4; transform: translate(-50%, -50%); }
+.pdt-visual--packshot .pdt-visual__frame { inset: auto; left: 50%; top: calc((min(133.33cqw, 100svh) - 162px) / 2); height: min(59.26cqw, 100svh - 194px); aspect-ratio: 3 / 4; transform: translate(-50%, -50%); }
 
 /* Bloc fixe sans fond, superposé à la galerie : textes et CTA partagent la même cellule et sont collés séparément. */
 .pdt-buy { position: absolute; inset: 0 0 0 50%; display: grid; align-items: end; pointer-events: none; --pdt-side: 32px; --pdt-bottom: 32px; }
@@ -66,6 +66,6 @@ button.pdt-head__item { cursor: pointer; }
   .pdt-head__logo { width: 148px; height: auto; margin-top: 0; }
   .pdt-gallery { grid-template-columns: 1fr; }
   .pdt-buy__name { font-size: 20px; line-height: 24px; }
-  .pdt-visual--packshot .pdt-visual__frame { top: 50%; height: 66.67cqw; }
+  .pdt-visual--packshot .pdt-visual__frame { top: 50%; height: 59.26cqw; }
   .pdt-buy { left: 0; --pdt-side: 16px; --pdt-bottom: calc(16px + env(safe-area-inset-bottom)); }
 }
