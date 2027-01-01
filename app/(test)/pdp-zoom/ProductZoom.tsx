@@ -104,7 +104,7 @@ export function ProductZoom({ name, price, description, color, sizes, visuals }:
         const live = layer === 0;
         const Title = live ? "h1" : "p";
         return (
-          <section key={layer} className={live ? "pdz-buy pdz-buy--live" : `pdz-buy pdz-buy--ink pdz-ink pdz-ink--${layer}`}
+          <section key={layer} className={`pdz-buy ${live ? "pdz-buy--live" : `pdz-buy--ink pdz-ink pdz-ink--${layer}`}${open ? " pdz-buy--open" : ""}`}
             aria-label={live ? name : undefined} aria-hidden={!live} inert={!live}>
             <div className="pdz-buy__head">
               <Title className="pdz-buy__name">{name}</Title>
