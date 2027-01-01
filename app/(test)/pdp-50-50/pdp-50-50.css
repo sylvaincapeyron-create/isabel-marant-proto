@@ -87,14 +87,19 @@ button.pdz-head__item { cursor: pointer; }
 @media (hover: hover) { .pdz-thumbs button:hover img { opacity: 1; } }
 
 /* Curseur : carré noir de 48px (signe blanc de 16px + 16px de marge intérieure), centré sur le pointeur. */
-.pdz-cursor { display: none; position: fixed; z-index: 1; top: -24px; left: -24px; width: 48px; height: 48px; background: #000; pointer-events: none; }
-.pdz-cursor::before, .pdz-cursor::after { content: ""; position: absolute; left: 16px; top: 23px; width: 16px; height: 2px; background: #fff; }
-.pdz-cursor::after { transform: rotate(90deg); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.pdz-cursor { display: none; position: fixed; z-index: 1; top: -24px; left: -24px; width: 48px; height: 48px; pointer-events: none; }
+/* Entrée : 1. le carré s'ouvre du haut vers le bas ; 2. le signe monte depuis le bas du carré, en fondu. Sortie : l'inverse. */
+.pdz-cursor__box { height: 100%; background: #000; clip-path: inset(0 0 100%); transition: clip-path .25s .15s cubic-bezier(.7,0,.2,1); }
+.pdz-cursor--on .pdz-cursor__box { clip-path: inset(0); transition: clip-path .3s cubic-bezier(.7,0,.2,1); }
+.pdz-cursor__sign { height: 100%; opacity: 0; transform: translateY(24px); transition: opacity .2s, transform .2s cubic-bezier(.6,0,.8,.4); }
+.pdz-cursor--on .pdz-cursor__sign { opacity: 1; transform: none; transition: opacity .3s .25s, transform .4s .25s cubic-bezier(.2,.7,.2,1); }
+.pdz-cursor__sign::before, .pdz-cursor__sign::after { content: ""; position: absolute; left: 16px; top: 23px; width: 16px; height: 2px; background: #fff; }
+.pdz-cursor__sign::after { transform: rotate(90deg); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
 /* Zoomé : la barre verticale se couche sur l'horizontale, le + devient −. */
-.pdz-main--zoomed .pdz-cursor::after { transform: none; }
+.pdz-main--zoomed .pdz-cursor__sign::after { transform: none; }
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
   .pdz-visual { cursor: none; }
-  .pdz-cursor--on { display: block; }
+  .pdz-cursor { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) { .pdz *, .pdz *::after { transition: none !important; } }

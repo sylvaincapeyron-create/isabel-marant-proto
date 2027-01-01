@@ -149,7 +149,9 @@ export function ProductZoom({ name, price, description, color, sizes, soldOut, v
       <Thumbnails gallery={gallery} visuals={visuals} />
 
       {/* Curseur : carré noir, « + » (agrandir) ou « − » (réduire). */}
-      <div ref={cursor} aria-hidden className={hover ? "pdz-cursor pdz-cursor--on" : "pdz-cursor"} />
+      <div ref={cursor} aria-hidden className={hover ? "pdz-cursor pdz-cursor--on" : "pdz-cursor"}>
+        <div className="pdz-cursor__box"><div className="pdz-cursor__sign" /></div>
+      </div>
     </main>
   );
 }
