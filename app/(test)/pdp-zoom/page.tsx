@@ -3,10 +3,10 @@ import { ProductZoom } from "./ProductZoom";
 import { FixedHeader } from "./FixedHeader";
 import "./pdp-zoom.css";
 
-export const metadata = { title: "PDP 75 % + zoom (test)" };
+export const metadata = { title: "PDP 66/34 + zoom (test)" };
 
 // PDP de test d'après la maquette Figma (IM — Design System, 4058:1309 et 4058:1372) :
-// visuels à 75 % (50 % dans la maquette) et buybox complète ; au clic, visuels à 100 % et buybox réduite.
+// visuels à 66 % (50 % dans la maquette) et buybox complète ; au clic, visuels à 100 % et buybox réduite.
 const product = {
   name: "Sweatshirt Moby",
   price: "350€",

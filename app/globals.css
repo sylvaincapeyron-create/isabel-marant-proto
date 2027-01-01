@@ -42,7 +42,7 @@ h2 { font-size: 18px; }
 .nav-subpanel--open { transform: none; }
 .nav-subpanel__title { margin: 0 0 24px; font-size: 16px; text-transform: uppercase; letter-spacing: .03em; font-weight: 600; }
 @media (max-width: 840px) {
-  .nav-subpanel { left: 0; z-index: 51; border-left: 0; transform: translateX(100%); }
+  .nav-subpanel { left: 0; z-index: 51; border-left: 0; transform: translateX(100vw); }
   .nav-subpanel--open { transform: none; }
 }
 .nav-panel__groups { padding: 0 0 20px; display: flex; flex-direction: column; gap: 18px; }
