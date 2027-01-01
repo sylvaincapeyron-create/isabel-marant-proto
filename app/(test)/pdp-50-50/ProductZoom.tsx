@@ -11,6 +11,7 @@ type Product = {
   color: string;
   sizes: string[];
   visuals: { src: string; alt: string }[];
+  split: boolean;
 };
 
 const INK = [1, 2];
@@ -29,10 +30,10 @@ function Details({ description, color }: Pick<Product, "description" | "color">)
 }
 
 /** Galerie à 50 % + buybox complète ; au clic sur un visuel, galerie à 100 % + buybox réduite (et inversement). */
-export function ProductZoom({ name, price, description, color, sizes, visuals }: Product) {
+export function ProductZoom({ name, price, description, color, sizes, visuals, split }: Product) {
   const gallery = useRef<HTMLDivElement>(null);
   const cursors = useRef<(HTMLDivElement | null)[]>([]);
-  const animation = useRef<Animation | null>(null);
+  const animations = useRef<Animation[]>([]);
   const [zoomed, setZoomed] = useState(false);
   const [hover, setHover] = useState(false);
   const [open, setOpen] = useState(false);
@@ -45,7 +46,10 @@ export function ProductZoom({ name, price, description, color, sizes, visuals }:
     // Sur mobile, les visuels occupent déjà toute la largeur.
     if (!el || window.matchMedia("(max-width: 767px)").matches) return;
     const before = el.getBoundingClientRect();
-    animation.current?.cancel();
+    // Nom et prix (couches visibles) : ils glissent d'un emplacement à l'autre dans la version `split`.
+    const texts = split ? [...document.querySelectorAll<HTMLElement>(".pdz-buy--ink :is(.pdz-buy__name, .pdz-buy__price)")] : [];
+    const textsBefore = texts.map((t) => t.getBoundingClientRect());
+    animations.current.forEach((a) => a.cancel());
     flushSync(() => { setZoomed((z) => !z); setOpen(false); });
     const after = el.getBoundingClientRect();
     const ratio = after.width / before.width;
@@ -53,11 +57,16 @@ export function ProductZoom({ name, price, description, color, sizes, visuals }:
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // La mise en page est déjà finale : on n'anime qu'un transform, depuis l'ancienne taille et l'ancienne position.
     const shift = before.top - el.getBoundingClientRect().top;
-    animation.current = el.animate(
-      [{ transform: `translateY(${shift}px) scale(${1 / ratio})` }, { transform: "none" }],
-      { duration: 700, easing: "cubic-bezier(.7,0,.2,1)" },
-    );
-  }, []);
+    const timing = { duration: 700, easing: "cubic-bezier(.7,0,.2,1)" };
+    const textsAfter = texts.map((t) => t.getBoundingClientRect());
+    animations.current = [
+      el.animate([{ transform: `translateY(${shift}px) scale(${1 / ratio})` }, { transform: "none" }], timing),
+      ...texts.map((t, i) => {
+        const [a, b] = [textsBefore[i], textsAfter[i]];
+        return t.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width})` }, { transform: "none" }], timing);
+      }),
+    ];
+  }, [split]);
 
   useEffect(() => {
     if (!open && !zoomed) return;

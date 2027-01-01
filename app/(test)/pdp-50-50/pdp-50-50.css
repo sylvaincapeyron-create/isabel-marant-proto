@@ -85,13 +85,32 @@ button.pdz-head__item { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) { .pdz *, .pdz *::after { transition: none !important; } }
 
+/* Version `split` : contenu de la buybox à 25 % de l'écran (360px en 1440), textes d'interface en 10px.
+   En 100 %, nom et prix quittent la buybox pour le bas gauche, seuls les CTA restent à droite. */
+.pdz--split :is(.pdz-head__item, .pdz-cta, .pdz-size, .pdz-desc, .pdz-color) { font-size: 10px; }
+.pdz--split :is(.pdz-buy__name, .pdz-buy__price) { transform-origin: 0 0; }
+@media (min-width: 768px) {
+  .pdz--split .pdz-buy { right: 16px; width: 25%; padding: 0; }
+  .pdz--split .pdz-buy__head { transition: none; }
+  .pdz--split .pdz-buy__name { white-space: nowrap; }
+  .pdz--split .pdz-main--zoomed .pdz-buy__head { position: fixed; left: 16px; bottom: 16px; align-items: center; flex-wrap: nowrap; gap: 32px; padding: 0; }
+}
+
 /* Petits écrans : la colonne de droite est trop étroite pour deux boutons côte à côte. */
 @media (min-width: 768px) and (max-width: 1399px) {
-  .pdz-buy__actions { grid-template-columns: 1fr; }
-  .pdz-buy__head { flex-wrap: wrap; gap: 0 16px; }
-  .pdz-buy__name { font-size: 16px; line-height: 20px; }
-  .pdz-color__list i { width: 48px; height: 64px; }
+  .pdz:not(.pdz--split) .pdz-buy__actions { grid-template-columns: 1fr; }
+  .pdz:not(.pdz--split) .pdz-buy__head { flex-wrap: wrap; gap: 0 16px; }
+  .pdz:not(.pdz--split) .pdz-buy__name { font-size: 16px; line-height: 20px; }
+  .pdz:not(.pdz--split) .pdz-color__list i { width: 48px; height: 64px; }
 }
+@media (min-width: 768px) and (max-width: 1279px) {
+  .pdz--split .pdz-buy__actions { grid-template-columns: 1fr; }
+  .pdz--split .pdz-buy__head { flex-wrap: wrap; gap: 0 16px; }
+  .pdz--split .pdz-buy__name { font-size: 16px; line-height: 20px; }
+  .pdz--split .pdz-color__list i { width: 48px; height: 64px; }
+}
+/* Après les règles ci-dessus : le nom garde sa grande taille en 100 % sur tous les écrans larges. */
+@media (min-width: 768px) { .pdz--split .pdz-main--zoomed .pdz-buy__name { font-size: 28px; line-height: 32px; } }
 
 /* Mobile : visuels déjà à 100 %, buybox réduite, détails sous le premier visuel. */
 @media (max-width: 767px) {
