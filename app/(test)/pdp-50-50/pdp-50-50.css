@@ -17,14 +17,14 @@
 
 /* Header */
 .pdz-head { position: fixed; top: 0; left: 0; right: 0; z-index: 2; padding: 16px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
-.pdz-head__logo { filter: invert(1); }
+/* Sans mode de fusion : noir sur tous les visuels. */
+.pdz-logo { position: fixed; z-index: 2; top: 32px; left: 0; right: 0; margin: 0 auto; display: block; pointer-events: none; }
 .pdz-head__side { display: flex; gap: 16px; flex: 1 0 0; }
 .pdz-head__side--right { justify-content: flex-end; }
 .pdz-head__item { display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; pointer-events: auto; }
 button.pdz-head__item { cursor: pointer; }
 .pdz-head__item--end { flex-direction: row-reverse; }
 .pdz-head__item svg { display: block; overflow: visible; }
-.pdz-head__logo { display: block; margin-top: 16px; }
 
 /* Galerie */
 .pdz-gallery { display: flex; flex-direction: column; gap: 4px; width: 50%; transform-origin: 0 0; overflow-anchor: none; }
@@ -129,7 +129,7 @@ button.pdz-head__item { cursor: pointer; }
   .pdz-head__item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .pdz-head__item { position: relative; padding: 16px; margin: -16px; }
   .pdz-head__side { gap: 32px; }
-  .pdz-head__logo { width: 148px; height: auto; margin-top: 0; }
+  .pdz-logo { top: 16px; width: 148px; height: auto; }
   /* Fond blanc : la description défile dans la page et passerait sinon sous le nom du produit. */
   .pdz-bar { display: block; position: fixed; z-index: 1; left: 0; right: 0; bottom: 0; height: calc(168px + env(safe-area-inset-bottom)); background: #fff; }
   /* La buybox occupe déjà le bas de l'écran. */

@@ -19,8 +19,19 @@ function Item({ icon, children }: { icon: keyof typeof icons; children: ReactNod
   );
 }
 
-/** Header fixe. Deux couches superposées pour un rendu noir ou blanc selon le visuel (voir le CSS) ; seule la seconde est active. */
+/** Header fixe : logo toujours noir, hors des couches ; menus en deux couches superposées, pour un rendu noir ou blanc
+    selon le visuel (voir le CSS). Seule la seconde couche est active. */
 export function FixedHeader() {
+  return (
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/pdp-50-50/wordmark.svg" alt="Isabel Marant" width={221} height={48} className="pdz-logo" />
+      <HeaderLayers />
+    </>
+  );
+}
+
+function HeaderLayers() {
   return [1, 2].map((layer) => {
     const live = layer === 2;
     const Tag = live ? "header" : "div";
@@ -31,8 +42,6 @@ export function FixedHeader() {
           {live ? <NavPanel buttonClassName="pdz-head__item">{menu}</NavPanel> : <span className="pdz-head__item">{menu}</span>}
           <span className="pdz-head__item"><Item icon="search">Search</Item></span>
         </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/pdp-50-50/wordmark.svg" alt="Isabel Marant" width={221} height={48} className="pdz-head__logo" />
         <div className="pdz-head__side pdz-head__side--right">
           <span className="pdz-head__item pdz-head__item--end"><Item icon="account">Login</Item></span>
           <span className="pdz-head__item pdz-head__item--end"><Item icon="cart">Cart</Item></span>
